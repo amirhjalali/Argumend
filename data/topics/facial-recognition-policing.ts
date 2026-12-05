@@ -19,7 +19,7 @@ export const facialRecognitionPolicingData = {
   // ── Stage 2: the honest 3-sentence case ──
   simple_case: [
     "Both sides accept that demographic bias is real in many face-recognition algorithms and depends heavily on the algorithm and threshold, that every documented US wrongful arrest followed police treating a match as proof rather than a lead, and that the technology spread faster than oversight: about 60,000 federal searches ran before any training requirement.",
-    "They split over whether the systems police actually use, at their real settings, are equally accurate across race and sex; whether officers follow rules against arresting someone on a match alone; and whether safeguards like Virginia's and California's, once enacted, are obeyed and actually reduce wrongful arrests.",
+    "They split over whether the systems police actually use, at their real settings, are equally accurate across race and sex; whether officers follow rules against arresting someone on a match alone; and whether safeguards like Maryland's rule that a match cannot be the sole basis for probable cause, once enacted, are obeyed and actually reduce wrongful arrests.",
   ],
   last_updated: "2026-06-16",
   tags: [
@@ -228,7 +228,7 @@ export const facialRecognitionPolicingData = {
         "Federal auditors found tens of thousands of facial-recognition searches run with no training and no civil-rights policies, a governance vacuum that 'restrict' advocates cite and 'reform' advocates say is fixable.",
       icon_name: "FileText" as const,
       skeptic_premise:
-        "A governance gap is an argument for governance, not abolition. The GAO did not find the tool ineffective; it found agencies adopted it without the training, policies, and disclosure rules that any powerful investigative tool requires, and it issued ten recommendations the agencies accepted. Jurisdictions are already closing the gap: states like Virginia and California now bar a facial-recognition match from being the sole basis for an arrest or warrant affidavit, while still permitting corroborated leads. Targeted regulation captures the benefits and curbs the harms, which is precisely what restriction-by-statute (as opposed to a ban) looks like in practice.",
+        "A governance gap is an argument for governance, not abolition. The GAO did not find the tool ineffective; it found agencies adopted it without the training, policies, and disclosure rules that any powerful investigative tool requires, and it issued ten recommendations the agencies accepted. Jurisdictions are already closing the gap: Maryland provides that facial-recognition results may not be the sole basis for probable cause and must be backed by independently obtained evidence, while still permitting corroborated leads, and Virginia kept matches out of arrest and search-warrant affidavits through June 2026 before replacing that rule on July 1, 2026 with a stricter limit on local agencies' use of the technology. Targeted regulation captures the benefits and curbs the harms, which is precisely what restriction-by-statute (as opposed to a ban) looks like in practice.",
       proponent_rebuttal:
         "Even a perfectly accurate tool is dangerous without guardrails, and the guardrails are largely absent. The US Government Accountability Office found that seven DHS and DOJ law-enforcement agencies used facial-recognition services with no training requirements (cumulatively running about 60,000 searches before any training was mandated) and that four of the seven had no policy specifically protecting civil rights and civil liberties. Combined with police seldom disclosing FRT use to defendants, this is unaccountable surveillance infrastructure deployed faster than democratic oversight can govern it, which is itself a strong reason to restrict until oversight catches up.",
       crux: {
@@ -248,7 +248,7 @@ export const facialRecognitionPolicingData = {
         cost_to_verify: "$150K (comparative policy and records analysis)",
         falsification: {
           supporter_flip:
-            "If studies of states like Virginia and California, which bar match-only arrests but keep corroborated leads, and of agencies acting on the GAO's training and policy recommendations, found fewer wrongful arrests, a workable middle path short of hard restriction would be in reach.",
+            "If studies of states like Maryland, which bars using a match as the sole basis for probable cause but keeps corroborated leads, and of agencies acting on the GAO's training and policy recommendations, found fewer wrongful arrests, a workable middle path short of hard restriction would be in reach.",
           skeptic_flip:
             "If comparative analysis found jurisdictions with binding statutes (sole-basis bans, mandatory training, disclosure) no better than others on disclosure to defendants, compliance or wrongful arrests, the safeguards would look unenforceable and a harder restriction the only working constraint.",
           common_ground:

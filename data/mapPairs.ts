@@ -38,7 +38,7 @@ export const DISTINCT_MAP_PAIRS: readonly AllowedMapPair[] = [
     a: "children-smartphone-age",
     b: "social-media-mental-health",
     reason:
-      "One asks whether children under 14 should be barred from owning a smartphone, turning on the device, the age threshold and how a rule is enforced; the other asks whether social media caused the post-2012 decline in teen mental health, turning on causation across platforms and ages. The ownership map says that causal question has its own map, and both cite the same cross-national wellbeing studies.",
+      "One asks whether children under 14 should be barred from owning a smartphone, turning on the device, the age threshold and how a rule is enforced; the other asks whether social media caused the post-2012 decline in teen mental health, turning on causation across platforms and ages. The ownership map says that causal question has its own map, and both cite Orben and Przybylski's 2019 study of adolescent wellbeing and technology use.",
   },
   {
     a: "consciousness-ai-systems",

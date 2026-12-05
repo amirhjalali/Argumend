@@ -245,10 +245,22 @@ The audit also edited 115 passages outside evidence cards (keystone facts, premi
 - eacc-vs-tech-regulation: traffic deaths 24.09 to 1.10 changed to 24.08 to 1.11 in three crux passages (card `auto-safety-market-improvements`).
 - medicaid-work-requirements: Nebraska 91% changed to 93%, adding the 2% hardship exception, in two passages (card `nebraska-renewals-kept`).
 - reparations-slavery: per-person sum now 'about $267,000 each in the book's $10.7 trillion calculation' (card `darity-mullen-proposal`).
-- social-media-elections: skeptic premise now gives the campaigns' Facebook spend as about $28M (Clinton) and $44M (Trump), June to November 2016, the IRA content reach as Facebook's 0.004% / 1 in 23,000 figure, and the study as NYU-led (cards `trump-2020-ad-volume`, `stanford-nyu-no-impact`, `mueller-ira-indictments`). The 0.004% / 1 in 23,000 figure is not itself in a card; flag for source check. Two em dashes in the audit text replaced with a comma and a colon.
+- social-media-elections: skeptic premise now gives the IRA's ad spend as about $100,000 on Facebook and Instagram, June 2015 to August 2017, the campaigns' Facebook spend as about $28M (Clinton) and $44M (Trump), June to November 2016, and the study as an NYU-led study of Twitter users (cards `trump-2020-ad-volume`, `stanford-nyu-no-impact`, `mueller-ira-indictments`). The audit's 0.004% / 1 in 23,000 News Feed share (and the 33 trillion stories it was set against) is not in any card and was removed in the repair commit; the 126 million figure main already carried stays, with no ratio attached.
 - social-media-elections: proponent premise now dates the 5.9 million ad variations to June to November 2016 against about 66,000 for Clinton, and says the data of up to 87 million users may have been improperly shared (cards `trump-2020-ad-volume`, `cambridge-analytica-scandal`).
 - sugar-tax-effectiveness: the UK 46% figure attributed to a government progress report on levy-liable drinks, 2015 to 2020 (card `uk-reformulation-effect`).
 - tiktok-brain-rot: internal documents now described as NPR reported them (260 videos; time-limit tools 'a good talking point') (card `tiktok-internal-documents`).
+
+## Repair commit (validator findings on 83a0a357)
+
+An independent validator found four blocking and three minor problems in the first commit. All seven are fixed in a second commit; no card text changed (all 186 applied cards and all 24 held cards are as in 83a0a357), and the edits are map-level passages brought into line with confirmed cards:
+
+1. social-media-elections skeptic premise: the uncarded 0.004% / 1 in 23,000 share and the 33 trillion News Feed comparison removed, so the 126 million reach no longer reads as the numerator of a ratio; the NYU-led study named as a Twitter study (card `stanford-nyu-no-impact`).
+2. social-media-elections: the crux common ground now dates the ~$100,000 IRA ad spend to Facebook and Instagram, June 2015 to August 2017, matching the premise; the algorithm crux methodology now says the Meta studies measured exposure to untrustworthy-source content and attitudes, not exposure to individually verified misinformation, and notes Meta's break-glass changes (card `meta-2020-rct-no-effect`).
+3. sports-betting-legalization: the ~$64 billion illegal handle dated to 2022, four years after Murphy, in the keystone, proponent rebuttal, skeptic flip and question q1; no passage now presents it as a pre-2018 baseline or sets it against 2024 legal handle as a before-and-after (card `illegal-market-displacement`).
+4. facial-recognition-policing: Virginia and California no longer cited as current match-only arrest restrictions. Maryland is the example of a sole-basis rule; Virginia's affidavit rule is described as in force through June 2026 and replaced on July 1, 2026 (card `state-sole-basis-laws`). California is not in that card and is no longer named.
+5. scott-cost-disease keystone: Second Avenue Subway Phase 1 at about $2.7 billion a mile, matching its card (was about $2.5 billion).
+6. `data/mapPairs.ts`: the children-smartphone-age / social-media-mental-health reason now says both cite Orben and Przybylski 2019 (Vuorre and Przybylski is cited only on children-smartphone-age).
+7. This ledger moved from the repo root to `docs/reviews/`, and the social-media-elections note above corrected.
 
 ## Audit edits outside cards not ported (105)
 
