@@ -7,29 +7,56 @@ import {
   stillUrl,
 } from "@/components/home/film/filmPaths";
 
-/** The stills that can be the first thing painted: first frame or last, per theme and shape. */
-const POSTERS = Object.fromEntries(
-  (["light", "dark"] as const).map((theme) => [
-    theme,
-    {
-      start: { d: stillUrl(theme, "desktop", 0), m: stillUrl(theme, "mobile", 0) },
-      end: {
-        d: stillUrl(theme, "desktop", BEAT_COUNT - 1),
-        m: stillUrl(theme, "mobile", BEAT_COUNT - 1),
-      },
-    },
-  ]),
-);
+const POSTER_THEMES = hasDarkFilm ? (["light", "dark"] as const) : (["light"] as const);
+const POSTER_VARIANTS = ["mobile", "desktop"] as const;
+const POSTER_URLS = Object.fromEntries(POSTER_THEMES.map((theme) => [
+  theme,
+  POSTER_VARIANTS.map((variant) => [stillUrl(theme, variant, 0), stillUrl(theme, variant, BEAT_COUNT - 1)]),
+]));
 
-/**
- * Runs before the section paints. A visitor who has already scrolled the
- * film gets the short home (hero only, last still) with no flash of the long
- * one. Either way the one still this visitor will see first (by theme, screen
- * shape and first or return visit) is preloaded at high priority; the `img`
- * elements themselves are lazy, so the stills nobody sees are not fetched.
- * next-themes has set the `dark` class on `html` by the time this runs.
- */
-const SEEN_SCRIPT = `(function(){try{var s=document.currentScript.parentElement,seen=false;try{seen=localStorage.getItem(${JSON.stringify(FILM_SEEN_KEY)})==="1"}catch(e){}if(seen)s.setAttribute("data-seen","");var P=${JSON.stringify(POSTERS)};var t=${JSON.stringify(hasDarkFilm)}&&document.documentElement.classList.contains("dark")?"dark":"light";var l=document.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high";l.href=P[t][seen?"end":"start"][matchMedia(${JSON.stringify(FILM_MOBILE_QUERY)}).matches?"m":"d"];document.head.appendChild(l)}catch(e){}})()`;
+/** Restore the short home and preload its visible still before the section paints. */
+const POSTER_SCRIPT = `try{
+  const section=document.currentScript.parentElement;
+  if(localStorage.getItem(${JSON.stringify(FILM_SEEN_KEY)})==="1")section.setAttribute("data-seen","");
+  const seen=section.hasAttribute("data-seen");
+  const system=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+  const stored=localStorage.getItem("theme");
+  const theme=stored==="light"||stored==="dark"?stored:system;
+  const urls=${JSON.stringify(POSTER_URLS).replace(/</g, "\\u003c")};
+  const active=urls[theme]?theme:"light";
+  if(seen||(urls[system]&&active!==system)){
+    const link=document.createElement("link");
+    link.rel="preload";
+    link.as="image";
+    link.href=urls[active][matchMedia(${JSON.stringify(FILM_MOBILE_QUERY)}).matches?0:1][seen?1:0];
+    link.setAttribute("fetchpriority","high");
+    document.head.appendChild(link);
+  }
+}catch{}`;
+
+function FilmPosterPreloads() {
+  return POSTER_THEMES.flatMap((theme) =>
+    POSTER_VARIANTS.map((variant) => {
+      const viewport = variant === "mobile" ? FILM_MOBILE_QUERY : `not all and ${FILM_MOBILE_QUERY}`;
+      const scheme = `(prefers-color-scheme: ${theme})`;
+      const media = hasDarkFilm
+        ? variant === "mobile"
+          ? `${scheme} and ${viewport}`
+          : `${scheme} and ((width > 1023px) or (aspect-ratio > 1/1))`
+        : viewport;
+      return (
+        <link
+          key={`${theme}/${variant}`}
+          rel="preload"
+          as="image"
+          href={stillUrl(theme, variant, 0)}
+          media={media}
+          fetchPriority="high"
+        />
+      );
+    }),
+  );
+}
 
 /**
  * The frame for home's film: a full-bleed section whose children are the
@@ -53,7 +80,8 @@ export function HomeFilm({
       // `data-seen` is set by the inline script, before hydration.
       suppressHydrationWarning
     >
-      <script dangerouslySetInnerHTML={{ __html: SEEN_SCRIPT }} />
+      <FilmPosterPreloads />
+      <script dangerouslySetInnerHTML={{ __html: POSTER_SCRIPT }} />
       <FilmStage />
       <div className="relative z-10">{children}</div>
     </section>

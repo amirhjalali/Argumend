@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { MAP_REPLY_LIMITS } from "./constants";
 import { MapReplyError } from "./errors";
-import { exceedsDeclaredBodySize, mapReplyJsonError, resolveRequestId } from "./http";
+import { mapReplyJsonError, resolveRequestId } from "./http";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -35,30 +34,6 @@ describe("resolveRequestId", () => {
   });
 });
 
-describe("exceedsDeclaredBodySize", () => {
-  it("refuses a body that declares itself past the cap", () => {
-    expect(exceedsDeclaredBodySize(String(MAP_REPLY_LIMITS.maxRequestBytes + 1))).toBe(true);
-    expect(exceedsDeclaredBodySize("10000000")).toBe(true);
-  });
-
-  it("allows a body at or under the cap", () => {
-    expect(exceedsDeclaredBodySize(String(MAP_REPLY_LIMITS.maxRequestBytes))).toBe(false);
-    expect(exceedsDeclaredBodySize("2048")).toBe(false);
-    expect(exceedsDeclaredBodySize("0")).toBe(false);
-  });
-
-  it("defers to the character check when the header is missing or junk", () => {
-    expect(exceedsDeclaredBodySize(null)).toBe(false);
-    expect(exceedsDeclaredBodySize(undefined)).toBe(false);
-    expect(exceedsDeclaredBodySize("banana")).toBe(false);
-  });
-
-  it("leaves room for JSON escaping and multi-byte characters", () => {
-    // A legitimate 12,000-character paste must never be refused unread.
-    const worstCase = MAP_REPLY_LIMITS.maxCharacters * 4;
-    expect(worstCase).toBeLessThanOrEqual(MAP_REPLY_LIMITS.maxRequestBytes);
-  });
-});
 
 describe("mapReplyJsonError", () => {
   it("returns a typed, uncacheable body carrying the request id", async () => {

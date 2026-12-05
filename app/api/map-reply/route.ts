@@ -1,3 +1,4 @@
+import { PayloadTooLargeError, readJsonBody } from "@/lib/requestBody";
 /**
  * POST /api/map-reply
  *
@@ -16,7 +17,6 @@ import { getJevProvider, isJevMapReplyEnabled, resolveJevLane } from "@/lib/jev/
 import { MAP_REPLY_LIMITS, MAP_REPLY_RATE_LIMITS, MAP_REPLY_TIMEOUT_MS } from "@/lib/mapReply/constants";
 import { MapReplyError, toMapReplyError } from "@/lib/mapReply/errors";
 import {
-  exceedsDeclaredBodySize,
   mapReplyJsonError,
   resolveRequestId,
 } from "@/lib/mapReply/http";
@@ -73,15 +73,13 @@ export async function POST(request: NextRequest) {
     return rateLimited(requestId, hourly.resetAt, hourly.remaining);
   }
 
-  // Refuse an oversized body before reading it, where the runtime reports one.
-  if (exceedsDeclaredBodySize(request.headers.get("content-length"))) {
-    return mapReplyJsonError(requestId, new MapReplyError("CONTENT_TOO_LONG"));
-  }
-
   let raw: unknown;
   try {
-    raw = await request.json();
-  } catch {
+    raw = await readJsonBody(request, MAP_REPLY_LIMITS.maxRequestBytes);
+  } catch (error) {
+    if (error instanceof PayloadTooLargeError) {
+      return mapReplyJsonError(requestId, new MapReplyError("CONTENT_TOO_LONG"), undefined, 413);
+    }
     if (request.signal.aborted) return requestAborted(requestId);
     return mapReplyJsonError(requestId, new MapReplyError("INVALID_REQUEST"));
   }

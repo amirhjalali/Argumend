@@ -13,7 +13,6 @@ import { loadTopicById } from "@/data/topicLoader";
 import { topicSummaries } from "@/data/topicIndex";
 import { apiJson, corsPreflight, methodNotAllowed, SITE_URL } from "../../_shared/http";
 import {
-  DEPRECATED_TOPIC_FIELDS,
   TopicIdParamSchema,
   TopicDetailResponseSchema,
 } from "../_schemas";
@@ -58,11 +57,8 @@ export async function GET(
   const response = TopicDetailResponseSchema.parse({
     topic: {
       ...topic,
-      // Deprecated compatibility alias; balance is the canonical value.
-      confidence_score: topic.balance,
       url: `${SITE_URL}/topics/${topic.id}`,
     },
-    deprecated_fields: DEPRECATED_TOPIC_FIELDS,
   });
 
   return apiJson(response);

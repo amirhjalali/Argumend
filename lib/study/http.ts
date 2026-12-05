@@ -4,6 +4,7 @@
  * are never cached and never echo the request.
  */
 import { NextResponse, type NextRequest } from "next/server";
+import { PayloadTooLargeError, readJsonBody } from "@/lib/requestBody";
 import { clientIp } from "@/lib/clientIp";
 import { rateLimit } from "@/lib/rate-limit";
 import { isStudyApiEnabled, studyPidSecret } from "./config";
@@ -32,22 +33,12 @@ export async function openStudyRequest(req: NextRequest, route: string): Promise
   if (!limit.success) {
     return { ok: false, response: studyJson({ error: "Too many requests", code: "RATE_LIMITED" }, 429) };
   }
-  const declared = Number(req.headers.get("content-length") ?? 0);
-  if (declared > STUDY_MAX_BODY_BYTES) {
-    return { ok: false, response: studyJson({ error: "Request too large", code: "TOO_LARGE" }, 413) };
-  }
-  let text: string;
   try {
-    text = await req.text();
-  } catch {
-    return { ok: false, response: studyJson({ error: "Invalid request", code: "INVALID" }, 400) };
-  }
-  if (text.length > STUDY_MAX_BODY_BYTES) {
-    return { ok: false, response: studyJson({ error: "Request too large", code: "TOO_LARGE" }, 413) };
-  }
-  try {
-    return { ok: true, body: JSON.parse(text) };
-  } catch {
+    return { ok: true, body: await readJsonBody(req, STUDY_MAX_BODY_BYTES) };
+  } catch (error) {
+    if (error instanceof PayloadTooLargeError) {
+      return { ok: false, response: studyJson({ error: "Request too large", code: "TOO_LARGE" }, 413) };
+    }
     return { ok: false, response: studyJson({ error: "Invalid request", code: "INVALID" }, 400) };
   }
 }

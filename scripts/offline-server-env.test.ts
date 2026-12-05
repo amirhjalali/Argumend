@@ -42,7 +42,12 @@ describe("offline verification server environment", () => {
       const derive = vi.fn();
       await logGapObservation(derive);
       expect(derive).not.toHaveBeenCalled();
-      expect(await health().json()).toMatchObject({ status: "ok", mode: "offline" });
+      const healthResponse = await health();
+      expect(await healthResponse.json()).toMatchObject({
+        status: "ok",
+        mode: "offline",
+        checks: { database: "unconfigured" },
+      });
     },
   );
 

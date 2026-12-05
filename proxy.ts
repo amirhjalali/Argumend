@@ -8,7 +8,7 @@ import { apiJson } from "@/app/api/v1/_shared/http";
 import { ogErrorResponse } from "@/lib/og";
 
 const INTERNAL_NOT_FOUND_PATH = "/__argumend-dynamic-not-found__";
-const PUBLIC_TOPIC_API_PATH = /^\/api\/(v1\/topics|og|verdict-card)\/[^/]+\/?$/;
+const PUBLIC_TOPIC_API_PATH = /^\/api\/(v1\/topics|og)\/[^/]+\/?$/;
 
 export function proxy(request: NextRequest) {
   const publicApi = request.nextUrl.pathname.match(PUBLIC_TOPIC_API_PATH);
@@ -24,11 +24,7 @@ export function proxy(request: NextRequest) {
           { status: 400, cache: false },
         );
       }
-      if (publicApi[1] === "og") return ogErrorResponse(400, "INVALID_TOPIC_ID");
-      return new Response("Invalid topic ID encoding", {
-        status: 400,
-        headers: { "Cache-Control": "no-store" },
-      });
+      return ogErrorResponse(400, "INVALID_TOPIC_ID");
     }
     return NextResponse.next();
   }
@@ -70,7 +66,6 @@ export const config = {
     { source: "/", has: [{ type: "query", key: "topic" }] },
     "/api/v1/topics/:id",
     "/api/og/:id",
-    "/api/verdict-card/:topicId",
     "/topics/:id",
     "/topics/:id/map",
     "/blog/:slug",

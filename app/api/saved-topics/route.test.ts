@@ -89,6 +89,14 @@ describe("saved topics account API", () => {
     expect(mocks.unsaveTopic).toHaveBeenCalledWith("user-1", "ai-risk");
   });
 
+  it("rejects an oversized DELETE body before removing a topic", async () => {
+    const response = await DELETE(request("DELETE", { topicId: "x".repeat(4096) }));
+
+    expect(response.status).toBe(413);
+    expect(await response.json()).toMatchObject({ code: "PAYLOAD_TOO_LARGE" });
+    expect(mocks.unsaveTopic).not.toHaveBeenCalled();
+  });
+
   it("rejects malformed JSON without treating it as a server failure", async () => {
     const malformed = new NextRequest("http://localhost/api/saved-topics", {
       method: "POST",

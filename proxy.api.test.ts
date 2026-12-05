@@ -4,7 +4,7 @@ import { unstable_doesMiddlewareMatch } from "next/experimental/testing/server";
 import { config, proxy } from "./proxy";
 import { CORS_HEADERS } from "@/app/api/v1/_shared/http";
 
-const prefixes = ["/api/v1/topics", "/api/og", "/api/verdict-card"];
+const prefixes = ["/api/v1/topics", "/api/og"];
 
 describe("public API path decoding", () => {
   it.each(prefixes)("matches only topic-id requests beneath %s", (prefix) => {
@@ -14,7 +14,7 @@ describe("public API path decoding", () => {
     expect(unstable_doesMiddlewareMatch({ config, url: prefix })).toBe(false);
   });
 
-  it.each(["/api/analyze", "/api/debate/stream", "/api/auth/session", "/api/analysis/%ZZ"])(
+  it.each(["/api/analyze", "/api/auth/session"])(
     "does not add the unrelated API route %s to the proxy",
     (url) => {
       expect(unstable_doesMiddlewareMatch({ config, url })).toBe(false);
@@ -30,11 +30,7 @@ describe("public API path decoding", () => {
     expect(response.headers.get("Cache-Control")).toBe("no-store");
     expect(response.headers.has("x-middleware-rewrite")).toBe(false);
     expect(response.headers.has("x-middleware-next")).toBe(false);
-    if (path.startsWith("/api/verdict-card/")) {
-      await expect(response.text()).resolves.toBe("Invalid topic ID encoding");
-    } else {
-      await expect(response.json()).resolves.toMatchObject({ code: "INVALID_TOPIC_ID" });
-    }
+    await expect(response.json()).resolves.toMatchObject({ code: "INVALID_TOPIC_ID" });
     if (path.startsWith("/api/v1/")) {
       for (const [name, value] of Object.entries(CORS_HEADERS)) {
         expect(response.headers.get(name)).toBe(value);

@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 import { RENT_CONTROL_JEV_FIXTURES, RENT_CONTROL_THREAD } from "@/lib/mapReply/__fixtures__";
+import { MAP_REPLY_LIMITS } from "@/lib/mapReply/constants";
+import { MapReplyErrorResponseSchema } from "@/lib/mapReply/schema";
 import { FakeJevProvider, HttpJevProvider, getJevProvider } from "@/lib/jev/client";
 import { logGapObservation } from "@/lib/gapMetric/log";
 import type { JevResult } from "@/lib/jev/types";
@@ -212,6 +214,17 @@ describe("POST /api/map-reply", () => {
     const response = await POST(post({ text: "rent control is bad" }));
     expect(response.status).toBe(400);
     expect((await response.json()).code).toBe("CONTENT_TOO_SHORT");
+  });
+
+  it("returns the map reply content error when the request exceeds the byte limit", async () => {
+    const response = await POST(post(null, { raw: "x".repeat(MAP_REPLY_LIMITS.maxRequestBytes + 1) }));
+
+    expect(response.status).toBe(413);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    const body = MapReplyErrorResponseSchema.parse(await response.json());
+    expect(body.code).toBe("CONTENT_TOO_LONG");
+    expect(body.error).toContain("Paste up to 12,000 characters.");
+    expect(body.requestId).toBe(response.headers.get("x-request-id"));
   });
 
   it("rejects text over the state-size cap", async () => {

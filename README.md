@@ -40,7 +40,7 @@ Argumend turns public questions into structured maps of positions, evidence, cru
 
 ## Quick Start
 
-Use Node.js 20.9 or newer and Bun 1.3.14. The repository, CI, and Docker
+Use Node.js 22.12 or newer and Bun 1.3.14. The repository, CI, and Docker
 builder pin that Bun version so frozen-lockfile installs use the same toolchain.
 
 ```bash
@@ -56,13 +56,10 @@ blank and every live-mode flag is disabled.
 
 ## Runtime Modes
 
-Argumend defaults to offline/programmatic generation and judging so the product can be developed and demoed without live model calls.
+Argumend defaults to offline behavior so the product can be developed and demoed without live model calls.
 
 `/api/analyze` always matches pasted text against the existing map library offline;
-it does not call a model or store the paste. In offline mode, `/api/judge`,
-`/api/debate`, and `/api/debate/stream` also return programmatic results without
-requiring auth, model API keys, or `DATABASE_URL`. If database persistence is
-unavailable, debate and judging still return the computed result and skip saving.
+it does not call a model or store the paste.
 The paste matcher withholds a map when the subject is unclear and offers
 closest maps only when their overlap is strong enough to be useful. A matched
 result links to the relevant crux on the reading page. Matching uses local
@@ -134,20 +131,9 @@ Notes can be copied for a conversation. Reanalyzing unchanged text preserves the
 text or choosing "Paste another" clears them. Copying includes only the reader's notes, not the original
 paste or an AI diagnosis. Notes are not sent or written to browser storage or history.
 
-Database-backed sessions and debate persistence are enabled only when a
-non-empty `DATABASE_URL` is explicitly configured. Without it, authentication
-uses a degraded JWT mode and the browsing, analysis, and programmatic debate
-flows remain available without attempting to initialize a database connection.
-Persisted debates are private to the authenticated user who created them.
-Saving a judgment against an existing debate also requires that debate's owner.
-Anonymous offline judgments still return their computed result without attaching
-it to a stored debate.
-The debate persistence endpoint requires configured authentication and storage.
-Malformed JSON or debate identifiers return `400`; temporary authentication or
-storage unavailability returns `503` without attempting an unauthenticated write.
-The judging API accepts evaluations via `POST`; it does not expose a global
-recent-judgments collection, because verdict reasoning may derive from private
-debate content.
+Database-backed sessions require a non-empty `DATABASE_URL`. Without it,
+authentication uses JWT sessions and browsing and paste matching remain
+available without a database connection.
 After configuring the database, Google OAuth credentials, and `AUTH_SECRET`,
 set `NEXT_PUBLIC_ENABLE_AUTH=true` to expose sign-in and the account dashboard.
 With the flag off, bookmarks remain device-local at `/saved`; account-only
@@ -193,13 +179,10 @@ images use `no-store` so a later request observes management-token deletion.
 Feedback confirms a successful save separately from a failed request; written
 corrections use an explicit Save correction action.
 
-The diagnosis, map-reply, debate, and judging APIs cancel provider work when the client disconnects.
-Canceled requests return `499 REQUEST_ABORTED` when a response can still be sent;
-diagnosis and map-reply deadlines retain their `504` timeout responses. Debate
-and judging retain their offline fallback policy. Cancellation also prevents
-later provider stages, retries, pending gap-metric inserts, and judgment
-persistence from starting. A database operation already dispatched may still
-commit; cancellation does not roll it back.
+The diagnosis and map-reply APIs cancel provider work when the client disconnects.
+Canceled requests return `499 REQUEST_ABORTED` when a response can still be sent.
+Provider deadlines return `504`. Cancellation can prevent a pending gap-metric
+insert from starting. A database operation already dispatched may still commit.
 The paste and map-reply clients cancel abandoned requests when the reader leaves
 the page. Starting another paste or resubmitting edited text cancels the prior
 paste run. Homepage paste handoffs can use temporary browser memory when session
@@ -208,24 +191,6 @@ storage is unavailable, so the text still reaches the paste tool during navigati
 The legacy `ENABLE_LIVE_ANALYZE_API` and `NEXT_PUBLIC_ENABLE_LIVE_ANALYZE_API`
 flags no longer enable extraction at `/api/analyze`; use the disagreement lane
 above for model-backed diagnosis.
-
-The unprefixed debate and judging `ENABLE_LIVE_*` flags are the server-side
-authorization boundary for their provider calls. Their matching
-`NEXT_PUBLIC_ENABLE_LIVE_*` flags only expose the corresponding mode in the browser UI and never authorize backend live work
-on their own; enable both halves together for a live user-facing flow.
-Because Next.js embeds `NEXT_PUBLIC_*` values in client assets, set those values
-at build time. The unprefixed server flags and all credentials remain runtime
-environment variables and must not be passed as Docker build arguments.
-
-Configure at least one matching provider key from `.env.example` before
-enabling a live flow. Google accepts `GOOGLE_AI_API_KEY` or `GEMINI_API_KEY`;
-xAI accepts `XAI_API_KEY` or `GROK_API_KEY`.
-
-Debate responses include a typed execution envelope that distinguishes the
-requested mode/model from what actually generated each turn. If authentication
-or a live provider is unavailable, the API returns a programmatic result marked
-with a stable fallback code; provider error details are logged server-side and
-are not exposed to clients.
 
 Analytics is disabled by default, including in local development and preview
 deployments. Enable one provider at build time: Google Analytics 4, or the
@@ -284,13 +249,17 @@ bun run db:studio    # open Drizzle Studio
 ## Production Runtime
 
 Production builds use Bun, while the deployed Next.js standalone server runs
-on Node.js 20. The split is intentional: local, Docker, and Nixpacks builds use
+on Node.js 22. The split is intentional: local, Docker, and Nixpacks builds use
 the Bun lockfile, and Node provides the production RSC streaming runtime. The
 repository's `.node-version`, `package.json` engine, Docker image, and Nixpacks
-configuration all target Node 20.
+configuration all target Node 22.
 
 Docker is the preferred Coolify deployment path because it runs as the
-unprivileged `nextjs` user and includes a container healthcheck:
+unprivileged `nextjs` user and includes a container healthcheck.
+`/api/health` reports database connectivity in `checks.database` as `ok`,
+`unconfigured`, or `error`. HTTP readiness follows static content availability.
+A successful `SELECT 1` confirms connectivity. Verify migrations and table
+permissions separately when a database-backed feature fails.
 
 ```bash
 docker build -t argumend .

@@ -15,18 +15,26 @@ function liveModeEnabled(): boolean {
   ].some((value) => value === "true");
 }
 
-/**
- * Process/readiness probe that remains useful in offline mode.
- * It deliberately does not contact the database or model providers: those are
- * optional integrations and must not make the core static product unhealthy.
- */
-export function GET() {
+/** Static content controls readiness. Database connectivity is reported separately. */
+export async function GET() {
+  const connectionString = process.env.DATABASE_URL?.trim();
+  let database: "ok" | "unconfigured" | "error" = "unconfigured";
+  if (connectionString) {
+    try {
+      const { probeDatabase } = await import("@/lib/db/health");
+      database = await probeDatabase(connectionString);
+    } catch {
+      database = "error";
+    }
+  }
+
   const ready = TOPIC_COUNT > 0;
   const body = HealthResponseSchema.parse({
     status: ready ? "ok" : "degraded",
     ready,
     mode: liveModeEnabled() ? "live-enabled" : "offline",
     checks: {
+      database,
       static_content: ready ? "ok" : "unavailable",
     },
     map_count: MAP_COUNT,

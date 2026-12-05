@@ -64,7 +64,7 @@ child.stderr.on("data", (chunk) => (output += chunk));
 try {
   const healthResponse = await waitForReady(child, () => output);
   const health = await healthResponse.json();
-  if (health.status !== "ok" || health.mode !== "offline") {
+  if (health.status !== "ok" || health.mode !== "offline" || health.checks?.database !== "unconfigured") {
     throw new Error(`Unexpected health payload: ${JSON.stringify(health)}`);
   }
 
@@ -79,6 +79,11 @@ try {
 
   const pageResponse = await fetch(origin);
   if (!pageResponse.ok) throw new Error("Standalone homepage returned non-200.");
+
+  const head = (await pageResponse.text()).split("</head>", 1)[0];
+  if (!/<link [^>]*rel="preload"[^>]*href="\/home-film\/v1\/[^"]+\/still-0-m\.webp"/.test(head)) {
+    throw new Error("Standalone homepage head is missing the mobile poster preload.");
+  }
 
   const apiResponse = await fetch(`${origin}/api/v1`);
   if (!apiResponse.ok) throw new Error("Standalone public API returned non-200.");
@@ -108,59 +113,16 @@ try {
     throw new Error(`Unexpected map lane payload: ${JSON.stringify(analysis)}`);
   }
 
-  const debateResponse = await fetch(`${origin}/api/debate`, {
-    method: "POST",
-    headers: {
-      "content-type": "application/json",
-      "x-forwarded-for": "standalone-smoke-debate",
-    },
-    body: JSON.stringify({
-      topic: "A test proposal",
-      topicId: "standalone-smoke",
-      side: "for",
-      model: "claude",
-      round: 1,
-      previousMessages: [],
-    }),
-  });
-  if (!debateResponse.ok) {
-    throw new Error(`Standalone programmatic debate returned ${debateResponse.status}.`);
-  }
-  const debate = await debateResponse.json();
-  if (
-    debate.execution?.actual !== "programmatic" ||
-    debate.execution?.actualModel !== null ||
-    typeof debate.argument !== "string" ||
-    debate.argument.length === 0
-  ) {
-    throw new Error(`Unexpected programmatic debate payload: ${JSON.stringify(debate)}`);
-  }
-
-  const judgeResponse = await fetch(`${origin}/api/judge`, {
-    method: "POST",
-    headers: {
-      "content-type": "application/json",
-      "x-forwarded-for": "standalone-smoke-judge",
-    },
-    body: JSON.stringify({
-      type: "debate",
-      topic: "A test proposal",
-      messages: [
-        { side: "for", round: 1, content: "The proposal has measurable benefits." },
-        { side: "against", round: 1, content: "The proposal has material risks." },
-      ],
-    }),
-  });
-  if (!judgeResponse.ok) {
-    throw new Error(`Standalone offline judge returned ${judgeResponse.status}.`);
-  }
-  const judgment = await judgeResponse.json();
-  if (
-    judgment.id !== undefined ||
-    !Array.isArray(judgment.verdicts) ||
-    judgment.verdicts.length !== 3
-  ) {
-    throw new Error(`Unexpected offline judgment payload: ${JSON.stringify(judgment)}`);
+  for (const path of [
+    "/api/verdict-card/nuclear-energy-safety",
+    "/api/analysis/d9428888-122b-11e1-b85c-61cd3cbb3210",
+    "/api/debate", "/api/debate/stream", "/api/debate/persist",
+    "/api/judge", "/api/moltbook", "/api/topic-views",
+  ]) {
+    const response = await fetch(`${origin}${path}`);
+    if (response.status !== 404) {
+      throw new Error(`Retired endpoint ${path} returned ${response.status}.`);
+    }
   }
 
   if (/\[db\]|persistence skipped|degraded JWT mode/i.test(output)) {
@@ -168,7 +130,7 @@ try {
   }
 
   console.log(
-    `Standalone smoke passed on ${origin}: health, homepage, assets, API v1, offline analysis, programmatic debate, and offline judging.`,
+    `Standalone smoke passed on ${origin}: health, homepage, assets, API v1, offline analysis, and retired API routes.`,
   );
 } finally {
   if (child.exitCode === null) child.kill("SIGTERM");

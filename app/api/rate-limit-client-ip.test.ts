@@ -43,24 +43,11 @@ vi.mock("@/lib/rate-limit", async (importOriginal) => {
   };
 });
 
-import { GET as analysisGet } from "./analysis/[id]/route";
 import { POST as analyzePost } from "./analyze/route";
-import { POST as debatePost } from "./debate/route";
-import { POST as debatePersistPost } from "./debate/persist/route";
-import { POST as debateStreamPost } from "./debate/stream/route";
 import { POST as disagreementsPost } from "./disagreements/analyze/route";
 import { POST as feedbackPost } from "./disagreements/[slug]/feedback/route";
-import { POST as judgePost } from "./judge/route";
 import { POST as mapReplyPost } from "./map-reply/route";
-import { POST as moltbookPost } from "./moltbook/route";
 import { POST as newsletterPost } from "./newsletter/route";
-import { GET as topicViewsGet, POST as topicViewsPost } from "./topic-views/route";
-
-function get(path: string, forwardedFor: string): NextRequest {
-  return new NextRequest(new URL(path, "http://localhost"), {
-    headers: { "x-forwarded-for": forwardedFor },
-  });
-}
 
 function post(path: string, forwardedFor: string): NextRequest {
   return new NextRequest(new URL(path, "http://localhost"), {
@@ -77,12 +64,8 @@ interface Route {
   maxRequests: number;
   /** Distinct limiter keys a single request touches (some routes hold two buckets). */
   buckets: number;
-  /**
-   * The status a refused request answers with, or null where the route
-   * deliberately hides the refusal (topic-views swallows it so scrapers
-   * cannot map the limit). Those cases are judged on the limiter alone.
-   */
-  refusedStatus: number | null;
+  /** The response status when the limiter refuses a request. */
+  refusedStatus: number;
   /** The address the trusted proxy appended — the only value that may key the limit. */
   trustedIp: string;
   /** Env this row alone needs to reach its limiter. */
@@ -100,79 +83,12 @@ const routes: Route[] = [
     call: (xff) => analyzePost(post("/api/analyze", xff)),
   },
   {
-    label: "GET /api/analysis/[id]",
-    maxRequests: 30,
-    buckets: 1,
-    refusedStatus: 429,
-    trustedIp: "198.51.100.13",
-    call: (xff) =>
-      analysisGet(get("/api/analysis/not-a-uuid", xff), {
-        params: Promise.resolve({ id: "not-a-uuid" }),
-      }),
-  },
-  {
-    label: "POST /api/debate",
-    maxRequests: 20,
-    buckets: 1,
-    refusedStatus: 429,
-    trustedIp: "198.51.100.14",
-    call: (xff) => debatePost(post("/api/debate", xff)),
-  },
-  {
-    label: "POST /api/debate/stream",
-    maxRequests: 20,
-    buckets: 1,
-    refusedStatus: 429,
-    trustedIp: "198.51.100.15",
-    call: (xff) => debateStreamPost(post("/api/debate/stream", xff)),
-  },
-  {
-    label: "POST /api/debate/persist",
-    maxRequests: 30,
-    buckets: 1,
-    refusedStatus: 429,
-    trustedIp: "198.51.100.16",
-    call: (xff) => debatePersistPost(post("/api/debate/persist", xff)),
-  },
-  {
-    label: "POST /api/judge",
-    maxRequests: 10,
-    buckets: 1,
-    refusedStatus: 429,
-    trustedIp: "198.51.100.17",
-    call: (xff) => judgePost(post("/api/judge", xff)),
-  },
-  {
     label: "POST /api/newsletter",
     maxRequests: 5,
     buckets: 1,
     refusedStatus: 429,
     trustedIp: "198.51.100.18",
     call: (xff) => newsletterPost(post("/api/newsletter", xff)),
-  },
-  {
-    label: "POST /api/moltbook",
-    maxRequests: 15,
-    buckets: 1,
-    refusedStatus: 429,
-    trustedIp: "198.51.100.19",
-    call: (xff) => moltbookPost(post("/api/moltbook", xff)),
-  },
-  {
-    label: "POST /api/topic-views",
-    maxRequests: 60,
-    buckets: 1,
-    refusedStatus: null,
-    trustedIp: "198.51.100.20",
-    call: (xff) => topicViewsPost(post("/api/topic-views", xff)),
-  },
-  {
-    label: "GET /api/topic-views",
-    maxRequests: 30,
-    buckets: 1,
-    refusedStatus: 429,
-    trustedIp: "198.51.100.21",
-    call: (xff) => topicViewsGet(get("/api/topic-views", xff)),
   },
   {
     label: "POST /api/disagreements/analyze",
@@ -250,12 +166,10 @@ describe("rate limits key on the address the proxy vouched for", () => {
       // Exactly the overflow is refused — the limit itself is unchanged.
       expect(hoisted.denials).toHaveLength(5);
 
-      if (route.refusedStatus !== null) {
-        expect(statuses.filter((status) => status === route.refusedStatus)).toHaveLength(5);
-        expect(statuses.filter((status) => status !== route.refusedStatus)).toHaveLength(
-          route.maxRequests,
-        );
-      }
+      expect(statuses.filter((status) => status === route.refusedStatus)).toHaveLength(5);
+      expect(statuses.filter((status) => status !== route.refusedStatus)).toHaveLength(
+        route.maxRequests,
+      );
     },
   );
 

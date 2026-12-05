@@ -3,7 +3,6 @@ import {
   TopicCategorySchema,
   TopicSchema,
   TopicStatusSchema,
-  VerdictSchema,
 } from "@/lib/schemas/topic";
 
 export const DEFAULT_TOPIC_LIMIT = 50;
@@ -40,41 +39,24 @@ export const TopicIdParamSchema = z
     "Expected a lowercase kebab-case topic id.",
   );
 
-export const CONFIDENCE_SCORE_DEPRECATION =
-  "Deprecated compatibility alias of balance. Use balance together with weight and verdict.";
-
 export const PublicTopicSummarySchema = z.object({
   id: z.string(),
   title: z.string(),
   meta_claim: z.string(),
   category: TopicCategorySchema,
   status: TopicStatusSchema,
-  balance: z.number().min(0).max(100),
   weight: z.number().min(0).max(100),
-  verdict: VerdictSchema,
-  confidence_score: z
-    .number()
-    .min(0)
-    .max(100)
-    .describe(CONFIDENCE_SCORE_DEPRECATION),
   pillarCount: z.number().int().nonnegative(),
   evidenceCount: z.number().int().nonnegative(),
   tags: z.array(z.string()),
   url: z.string().url(),
 });
 
-export const PublicTopicDetailSchema = TopicSchema.extend({
-  confidence_score: z
-    .number()
-    .min(0)
-    .max(100)
-    .describe(CONFIDENCE_SCORE_DEPRECATION),
-  url: z.string().url(),
-});
-
-const DeprecatedFieldsSchema = z.object({
-  confidence_score: z.literal(CONFIDENCE_SCORE_DEPRECATION),
-});
+export const PublicTopicDetailSchema = TopicSchema.omit({
+  balance: true,
+  verdict: true,
+  confidence_score: true,
+}).extend({ url: z.string().url() });
 
 export const TopicListResponseSchema = z.object({
   count: z.number().int().nonnegative(),
@@ -82,14 +64,8 @@ export const TopicListResponseSchema = z.object({
   limit: z.number().int().positive(),
   offset: z.number().int().nonnegative(),
   topics: z.array(PublicTopicSummarySchema),
-  deprecated_fields: DeprecatedFieldsSchema,
 });
 
 export const TopicDetailResponseSchema = z.object({
   topic: PublicTopicDetailSchema,
-  deprecated_fields: DeprecatedFieldsSchema,
 });
-
-export const DEPRECATED_TOPIC_FIELDS = {
-  confidence_score: CONFIDENCE_SCORE_DEPRECATION,
-} as const;

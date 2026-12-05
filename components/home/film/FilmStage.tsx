@@ -30,8 +30,6 @@ const FOCAL: Record<FilmVariant, [number, number]> = {
 };
 
 const MOBILE_QUERY = FILM_MOBILE_QUERY;
-/** The rest of the film is fetched on the first scroll, or after this long. */
-const REST_DELAY_MS = 4000;
 /** Frames either side of the one on screen that are decoded ahead of the scrub. */
 const WARM_RADIUS = 4;
 const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
@@ -131,7 +129,7 @@ export function FilmStage() {
     let sawStart = false;
     /** The page has finished loading: frames do not compete with it. */
     let armed = document.readyState === "complete";
-    let restTimer = 0;
+    let scrolled = false;
     let idleStart = performance.now();
     let wasIdle = false;
     const pointer = { x: 0, y: 0, tx: 0, ty: 0, inside: false };
@@ -219,19 +217,18 @@ export function FilmStage() {
         images: urls.map(() => null),
         loaded: urls.map(() => false),
         warm: urls.map(() => false),
-        queue: stills ? urls.map((_, index) => index) : order.slice(0, first),
-        rest: stills ? [] : order.slice(first),
+        queue: stills || scrolled ? order : order.slice(0, first),
+        rest: stills || scrolled ? [] : order.slice(first),
         inFlight: 0,
         cancelled: false,
       };
       section.dataset.filmMode = stills ? "stills" : "film";
       drawn = -1;
-      if (!isSeen()) start();
+      if (!isSeen()) pump();
     };
 
     /** Release the frames held back for the first scroll. */
     const loadRest = () => {
-      window.clearTimeout(restTimer);
       const seq = sequence;
       if (!seq || seq.rest.length === 0) return;
       seq.queue.push(...seq.rest);
@@ -239,16 +236,9 @@ export function FilmStage() {
       pump();
     };
 
-    /** Fetch the first pass now, and the rest on the first scroll or after a pause. */
-    const start = () => {
-      if (!armed) return;
-      pump();
-      window.clearTimeout(restTimer);
-      restTimer = window.setTimeout(loadRest, REST_DELAY_MS);
-    };
     const onLoad = () => {
       armed = true;
-      if (!isSeen()) start();
+      if (!isSeen()) pump();
     };
 
     const measure = (fromScroll = false) => {
@@ -405,7 +395,10 @@ export function FilmStage() {
     const onScroll = () => {
       if (isSeen()) return;
       measure(true);
-      if (progress > 0) loadRest();
+      if (progress > 0) {
+        scrolled = true;
+        loadRest();
+      }
       schedule();
     };
 
@@ -453,7 +446,7 @@ export function FilmStage() {
       markedSeen = false;
       window.scrollTo({ top: 0, behavior: "auto" });
       reconfigure();
-      start();
+      pump();
     };
     const onSkip = () => {
       markedSeen = true;
@@ -467,7 +460,10 @@ export function FilmStage() {
     const visibility = new IntersectionObserver(
       ([entry]) => {
         onScreen = entry.isIntersecting;
-        if (onScreen) onScroll();
+        if (onScreen) {
+          measure();
+          schedule();
+        }
       },
       { rootMargin: "20% 0px" },
     );
@@ -501,7 +497,6 @@ export function FilmStage() {
     return () => {
       if (sequence) sequence.cancelled = true;
       if (raf) window.cancelAnimationFrame(raf);
-      window.clearTimeout(restTimer);
       window.removeEventListener("load", onLoad);
       window.cancelAnimationFrame(counting);
       if (countingFigure)
@@ -599,9 +594,8 @@ function FilmPoster({ beat }: { beat: number }) {
               alt=""
               width={FILM.desktop.width}
               height={FILM.desktop.height}
-              // Lazy: the still this visitor sees first is preloaded by the
-              // inline script in HomeFilm, and the others are never fetched.
               loading="lazy"
+              fetchPriority="high"
               decoding="async"
               className="absolute left-0 top-0 h-auto w-full"
             />

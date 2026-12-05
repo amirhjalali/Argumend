@@ -30,13 +30,11 @@ describe("GET /api/v1/topics/[id]", () => {
     expect(body.topic.id).toBe(realId);
     // Full object carries analysis fields the list summary omits.
     expect(Array.isArray(body.topic.pillars)).toBe(true);
-    expect(typeof body.topic.balance).toBe("number");
     expect(typeof body.topic.weight).toBe("number");
-    expect(body.topic.verdict).toEqual(
-      expect.objectContaining({ label: expect.any(String), quadrant: expect.any(String) })
-    );
-    expect(body.topic.confidence_score).toBe(body.topic.balance);
-    expect(body.deprecated_fields.confidence_score).toContain("Deprecated");
+    for (const field of ["balance", "verdict", "confidence_score"]) {
+      expect(body.topic).not.toHaveProperty(field);
+    }
+    expect(body).not.toHaveProperty("deprecated_fields");
     // Canonical absolute url is appended.
     expect(body.topic.url).toBe(`${SITE_URL}/topics/${realId}`);
   });

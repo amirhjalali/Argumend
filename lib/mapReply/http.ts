@@ -4,7 +4,6 @@
  * so anything worth asserting on directly has to live here.)
  */
 import { NextResponse } from "next/server";
-import { MAP_REPLY_LIMITS } from "./constants";
 import type { MapReplyError } from "./errors";
 
 /** RFC 4122, any version. Anything else is a client-supplied string, not an id. */
@@ -21,32 +20,17 @@ export function resolveRequestId(inbound: string | null | undefined): string {
   return candidate && REQUEST_ID.test(candidate) ? candidate : crypto.randomUUID();
 }
 
-/**
- * Whether a declared `Content-Length` is already past the point of reading.
- * Generous against the character limit, because JSON escaping and multi-byte
- * UTF-8 both inflate the wire size of a legitimate paste; an absent or
- * unparseable header simply defers to the character check after parsing.
- */
-export function exceedsDeclaredBodySize(
-  contentLength: string | null | undefined,
-  limit: number = MAP_REPLY_LIMITS.maxRequestBytes,
-): boolean {
-  if (contentLength === null || contentLength === undefined) return false;
-  const declared = Number(contentLength);
-  if (!Number.isFinite(declared)) return false;
-  return declared > limit;
-}
-
 /** Every error response: typed body, request id, and never cached. */
 export function mapReplyJsonError(
   requestId: string,
   error: MapReplyError,
   extraHeaders?: Record<string, string>,
+  status = error.status,
 ) {
   return NextResponse.json(
     { error: error.message, code: error.code, requestId },
     {
-      status: error.status,
+      status,
       headers: {
         "x-request-id": requestId,
         "Cache-Control": "no-store",

@@ -11,9 +11,6 @@ vi.mock("@/lib/rate-limit", () => ({
 
 import { POST as mapReplyPost } from "./map-reply/route";
 import { POST as analyzePost } from "./analyze/route";
-import { POST as debatePost } from "./debate/route";
-import { POST as debateStreamPost } from "./debate/stream/route";
-import { GET as judgeGet, POST as judgePost } from "./judge/route";
 import { POST as newsletterPost } from "./newsletter/route";
 import {
   DELETE as v1Delete,
@@ -106,25 +103,8 @@ describe("HTTP response contract matrix", () => {
     await expect(response.text()).resolves.toBe("");
   });
 
-  it("keeps the internal judge method error typed and non-CORS", async () => {
-    const response = judgeGet();
-
-    expect(response.status).toBe(405);
-    expect(response.headers.get("Content-Type")).toContain("application/json");
-    expect(response.headers.get("Allow")).toBe("POST");
-    expect(response.headers.get("Cache-Control")).toBe("no-store");
-    expect(response.headers.get("Access-Control-Allow-Origin")).toBeNull();
-    await expect(response.json()).resolves.toEqual({
-      error: "Listing judgments is not supported",
-      code: "METHOD_NOT_ALLOWED",
-    });
-  });
-
   it.each([
     ["analyze", analyzePost, "/api/analyze"],
-    ["debate", debatePost, "/api/debate"],
-    ["debate stream", debateStreamPost, "/api/debate/stream"],
-    ["judge", judgePost, "/api/judge"],
     ["newsletter", newsletterPost, "/api/newsletter"],
     ["map reply", mapReplyPost, "/api/map-reply"],
   ])("returns typed, non-CORS rate-limit metadata for %s", async (_label, handler, path) => {
