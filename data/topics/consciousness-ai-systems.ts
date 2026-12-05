@@ -87,8 +87,8 @@ export const aiConsciousnessData = {
             replicability: 5,
             directness: 6,
           },
-          source: "Anthropic, 'Emergent Introspective Awareness in Large Language Models' (Oct 29, 2025); Anthropic, 'Exploring model welfare' (Apr 24, 2025)",
-          sourceUrl: "https://www.anthropic.com/research/introspection",
+          source: "Anthropic, 'Exploring model welfare' (Apr 24, 2025); Anthropic, 'Emergent Introspective Awareness in Large Language Models' (Oct 29, 2025), https://www.anthropic.com/research/introspection",
+          sourceUrl: "https://www.anthropic.com/research/exploring-model-welfare",
           reasoning:
             "Anthropic's actions signal genuine concern from those closest to frontier AI development. However, there are incentive problems: anthropomorphizing AI may serve commercial interests, and Anthropic is not a neutral scientific body. The introspection finding is about self-report accuracy, not consciousness itself.",
         },
@@ -164,7 +164,7 @@ export const aiConsciousnessData = {
           id: "cogitate-theory-test",
           title: "Cogitate Consortium: Even Our Leading Theories of Consciousness Are Unsettled",
           description:
-            "The Cogitate Consortium's 2025 adversarial collaboration (Nature, vol. 642) pitted the two dominant neuroscientific theories of consciousness, Integrated Information Theory (IIT) and Global Neuronal Workspace Theory (GNWT), against each other with pre-registered predictions and 256 human participants measured by fMRI, MEG and intracranial EEG. Neither theory was confirmed: results challenged core predictions of both (no sustained posterior synchronization as IIT predicts; limited prefrontal 'ignition' as GNWT predicts). This matters for AI because the field's two flagship theories supply the 'indicator properties' used to assess machine consciousness, and if they remain empirically unsettled in humans, certifying an AI as conscious or non-conscious is on even shakier ground.",
+            "The Cogitate Consortium's 2025 adversarial collaboration (Nature, vol. 642) pitted the two dominant neuroscientific theories of consciousness, Integrated Information Theory (IIT) and Global Neuronal Workspace Theory (GNWT), against each other with pre-registered predictions and 256 human participants measured by fMRI, MEG and intracranial EEG. Neither theory was confirmed: results challenged core predictions of both (for IIT, no sustained synchronization within posterior cortex; for GNWT, a general lack of 'ignition' at stimulus offset and limited prefrontal representation of some conscious dimensions). This matters for AI because the field's two flagship theories supply the 'indicator properties' used to assess machine consciousness, and if they remain empirically unsettled in humans, certifying an AI as conscious or non-conscious is on even shakier ground.",
           side: "against" as const,
           weight: {
             sourceReliability: 9,
@@ -238,7 +238,7 @@ export const aiConsciousnessData = {
           id: "aims-survey-beliefs",
           title: "~17% of AI Researchers (and ~18-20% of the Public) Believe Some Current AI May Have Subjective Experience",
           description:
-            "Dreksler et al. (2025), surveying 582 AI researchers who publish at leading venues and 838 nationally representative US adults (data collected May 2024), found that approximately 17% of AI researchers and approximately 18% of US adults picked 2024 as the year by which an AI system is more likely than not to have subjective experience, that is, they think some AI system probably already has it (roughly 8% and 11% respectively said the same of self-awareness). Separately, the Sentience Institute's nationally representative AI, Morality, and Sentience (AIMS) survey, reported at CHI 2025, found that 'in 2023, one in five U.S. adults believed some AI systems are currently sentient.' The ~17% figure is specific to researchers; the ~18-20% figures are the general public.",
+            "Dreksler et al. (2025), surveying 582 AI researchers who publish at leading venues and 825 nationally representative US adults (data collected May 2024), found that approximately 17% of AI researchers and approximately 18% of US adults picked 2024 as the year by which an AI system is more likely than not to have subjective experience, that is, they think some AI system probably already has it (roughly 8% and 11% respectively said the same of self-awareness). Separately, the Sentience Institute's nationally representative AI, Morality, and Sentience (AIMS) survey, reported at CHI 2025, found that 'in 2023, one in five U.S. adults believed some AI systems are currently sentient.' The ~17% figure is specific to researchers; the ~18-20% figures are the general public.",
           side: "for" as const,
           weight: {
             sourceReliability: 7,

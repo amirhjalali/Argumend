@@ -35,6 +35,12 @@ export const DISTINCT_MAP_PAIRS: readonly AllowedMapPair[] = [
       "One asks whether children should own a phone at all, turning on the age threshold and whether pledges or laws solve the collective-action problem; the other asks whether a school-day ban works, turning on test scores and fair enforcement. They cite the same mental-health studies.",
   },
   {
+    a: "children-smartphone-age",
+    b: "social-media-mental-health",
+    reason:
+      "One asks whether children under 14 should be barred from owning a smartphone, turning on the device, the age threshold and how a rule is enforced; the other asks whether social media caused the post-2012 decline in teen mental health, turning on causation across platforms and ages. The ownership map says that causal question has its own map, and both cite the same cross-national wellbeing studies.",
+  },
+  {
     a: "consciousness-ai-systems",
     b: "consciousness-hard-problem",
     reason:

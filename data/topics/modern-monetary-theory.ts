@@ -85,7 +85,7 @@ export const modernMonetaryTheoryData = {
           id: "qe-no-runaway-inflation",
           title: "Post-2008 QE Did Not Trigger Predicted Inflation",
           description:
-            "The Federal Reserve's balance sheet expanded from ~$0.9T (6% of GDP) in 2007 to ~$4.5T (25% of GDP) by 2015 via quantitative easing, yet the high inflation predicted by monetarists did not materialize during 2009-2019, undercutting the simple 'money creation = inflation' objection to deficit finance.",
+            "The Federal Reserve's balance sheet expanded from $891 billion (6% of GDP) in 2007 to $4.5T (25% of GDP) in 2015 via quantitative easing, yet the high inflation predicted by monetarists did not materialize during 2009-2019: core PCE inflation averaged about 1.6% a year and was at or below 2% in every year but 2018, undercutting the simple 'money creation = inflation' objection to deficit finance.",
           side: "for" as const,
           weight: {
             sourceReliability: 8,
@@ -94,10 +94,10 @@ export const modernMonetaryTheoryData = {
             directness: 5,
           },
           source:
-            "Congressional Budget Office, 'How the Federal Reserve's Quantitative Easing Affects the Federal Budget' (2022)",
+            "Congressional Budget Office, 'How the Federal Reserve's Quantitative Easing Affects the Federal Budget' (September 2022), for the balance sheet; BEA core PCE price index (FRED series PCEPILFE), December-to-December, for inflation",
           sourceUrl: "https://www.cbo.gov/publication/58457",
           reasoning:
-            "Official, non-partisan documentation of the balance-sheet expansion. Supports MMT's point that money creation is not mechanically inflationary when there is spare capacity. Directness is moderate: QE (asset swaps with banks) is not the same as MMT-style deficit-financed spending into the real economy, so the analogy is partial.",
+            "Official, non-partisan documentation of the balance-sheet expansion; the inflation figures are computed from BEA's index, not stated by CBO. Supports MMT's point that money creation is not mechanically inflationary when there is spare capacity (CBO notes that, as of May 2022, QE had not been conducted when output was above potential). Directness is moderate: QE (asset swaps with banks) is not the same as MMT-style deficit-financed spending into the real economy, so the analogy is partial.",
         },
         {
           id: "uk-gilt-crisis-2022",
@@ -161,7 +161,7 @@ export const modernMonetaryTheoryData = {
           id: "covid-deficit-inflation",
           title: "2020-2022: Large Deficits, M2 Surge, 40-Year-High Inflation",
           description:
-            "US M2 grew by roughly $6T (from about $15.4T in Feb 2020 to ~$21.7T by April 2022), with year-over-year growth peaking at 26.9% in February 2021; core PCE inflation then rose to 5.2% by January 2022, the fastest since 1983, as large deficit-financed transfers met constrained supply.",
+            "US M2 grew by roughly $6.3T (from about $15.5T in February 2020 to a peak near $21.8T in March-April 2022), with year-over-year growth peaking at 26.9% in February 2021; core PCE inflation then rose to 5.2% by January 2022 as first reported by BEA (5.3% on current data, and about 5.6% later in 2022), the fastest since 1983, as large deficit-financed transfers met constrained supply.",
           side: "against" as const,
           weight: {
             sourceReliability: 8,
@@ -170,7 +170,7 @@ export const modernMonetaryTheoryData = {
             directness: 7,
           },
           source:
-            "Federal Reserve (M2SL, via St. Louis Fed, 'The Rise and Fall of M2,' 26.9% YoY peak Feb 2021) and BEA core PCE (PCEPILFE; 5.2% YoY Jan 2022, reported by CNBC)",
+            "Christopher J. Neely, 'The Rise and Fall of M2,' St. Louis Fed On the Economy (23 May 2023; 26.9% YoY peak Feb 2021); Federal Reserve M2 levels (FRED series M2SL); BEA, 'Personal Income and Outlays, January 2022' (core PCE up 5.2% from one year ago) and BEA core PCE index (FRED series PCEPILFE)",
           sourceUrl:
             "https://www.stlouisfed.org/on-the-economy/2023/may/the-rise-and-fall-of-m2",
           reasoning:
@@ -180,7 +180,7 @@ export const modernMonetaryTheoryData = {
           id: "edwards-latin-america",
           title: "Latin America: Money-Financed Deficits Ended in Hyperinflation",
           description:
-            "Sebastián Edwards documents four episodes (Chile 1970-73, Peru 1985-90, Argentina, Venezuela) where governments ran central-bank-financed deficits on the premise of unused capacity; all ended in runaway inflation, large devaluations, and falling real wages, with the price of foreign currency in Peru jumping more than 8,000% in 1989-90.",
+            "Sebastián Edwards documents four episodes (Chile 1970-73, Peru 1985-90, Argentina, Venezuela) where governments ran central-bank-financed deficits on the premise of idle capacity; all ended in runaway inflation, large devaluations, and falling real wages. In Peru inflation peaked at almost 8,000% and the price of foreign currency jumped more than 8,000% in 1989-90.",
           side: "against" as const,
           weight: {
             sourceReliability: 8,
@@ -189,17 +189,17 @@ export const modernMonetaryTheoryData = {
             directness: 6,
           },
           source:
-            "Sebastián Edwards, 'Modern Monetary Theory: Cautionary Tales from Latin America,' Cato Journal / Hoover Institution (2019)",
+            "Sebastián Edwards, 'Modern Monetary Theory: Cautionary Tales from Latin America,' Hoover Institution Economics Working Paper 19106 (25 April 2019)",
           sourceUrl:
             "https://www.hoover.org/sites/default/files/research/docs/19106_edwards.pdf",
           reasoning:
-            "Peer-style policy paper by a leading scholar of Latin American macro. Directness is reduced because MMT proponents argue these countries lacked true monetary sovereignty (foreign-currency debt, fixed/managed exchange rates), so the episodes may illustrate MMT's own caveats rather than refute its core. Honest medium weights.",
+            "Working paper by a leading scholar of Latin American macro. Directness is reduced because MMT proponents argue these countries lacked true monetary sovereignty (foreign-currency debt, fixed/managed exchange rates), so the episodes may illustrate MMT's own caveats rather than refute its core. Honest medium weights.",
         },
         {
           id: "job-guarantee-anchor",
           title: "Job Guarantee as a Buffer-Stock Price Anchor",
           description:
-            "Levy Institute modeling estimates a US federal Job Guarantee employing ~11-16 million people at a fixed living wage would cost only ~0.8-2% of GDP net, while acting as a countercyclical buffer stock intended to anchor wages and prices without using unemployment as the inflation control.",
+            "Levy Institute modeling estimates a US federal Job Guarantee employing 11-16 million people at a fixed $15-an-hour wage would have a net budget impact of about 0.8-2% of GDP (0.83-1.53% before debt service, 1-2% with it) with the boost to inflation peaking at 0.74 percentage points above baseline in its larger simulation, while acting as a countercyclical buffer stock intended to anchor wages and prices without using unemployment as the inflation control.",
           side: "for" as const,
           weight: {
             sourceReliability: 6,
@@ -208,7 +208,7 @@ export const modernMonetaryTheoryData = {
             directness: 6,
           },
           source:
-            "Tcherneva / Wray et al., 'Public Service Employment: A Path to Full Employment,' Levy Economics Institute (2018); Tcherneva, 'The Social Enterprise Model for a Job Guarantee' (2014)",
+            "Wray, Dantas, Fullwiler, Tcherneva and Kelton, 'Public Service Employment: A Path to Full Employment,' Levy Economics Institute of Bard College (April 2018)",
           sourceUrl: "https://www.levyinstitute.org/pubs/rpr_4_18.pdf",
           reasoning:
             "Directly states MMT's central inflation-control mechanism, but from MMT-aligned authors (low independence) and never tested as a price anchor at national scale (low replicability). The price-stabilizing claim is a modeled projection, not a verified result, so weights are deliberately modest.",
@@ -256,7 +256,7 @@ export const modernMonetaryTheoryData = {
           id: "igm-survey-rejection",
           title: "Top-Economist Panel Unanimously Rejected MMT Claims",
           description:
-            "On the Chicago Booth / Clark Center US Economic Experts Panel, not a single economist agreed with two statements framed as MMT: that currency-issuers needn't worry about deficits, or can finance unlimited real spending by creating money. ~72-76% strongly disagreed; the rest disagreed.",
+            "On the Chicago Booth / Clark Center US Economic Experts Panel, not a single economist agreed with two statements framed as MMT: that currency-issuers needn't worry about deficits, or can finance unlimited real spending by creating money. Of the 38 panelists who responded, 22 strongly disagreed with the first and 24 with the second; weighted by each expert's confidence, 72% and 76% strongly disagreed and the rest disagreed.",
           side: "against" as const,
           weight: {
             sourceReliability: 9,
@@ -274,7 +274,7 @@ export const modernMonetaryTheoryData = {
           id: "taxation-inflation-control-critique",
           title: "Using Taxation to Control Inflation Is Slow and Politically Fraught",
           description:
-            "Cato Journal critique argues MMT's plan to manage inflation via discretionary taxation ignores decades of work separating monetary from fiscal policy, that legislatures cannot adjust taxes fast enough to tame inflation, and that the resulting inflation tax falls disproportionately on the poor.",
+            "Cato Journal critique argues MMT's plan to manage inflation via discretionary taxation ignores decades of work separating monetary from fiscal policy, that it leaves unanswered how government would steer 'the sluggish adjustments in tax revenue' or solve the timing problems of fiscal policy, and that the inflation tax 'falls disproportionately on the poor.'",
           side: "against" as const,
           weight: {
             sourceReliability: 6,

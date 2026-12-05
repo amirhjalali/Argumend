@@ -87,9 +87,9 @@ export const sportsBettingLegalizationData = {
         {
           id: "illegal-market-displacement",
           title:
-            "Americans Wagered ~$64B/Year Illegally on Sports Before Legalization; Enforcement Converts Bettors to Legal Sites",
+            "Americans Still Wagered ~$64B a Year Illegally in 2022; Enforcement States See Faster Legal-Account Growth",
           description:
-            "A 2022 American Gaming Association report (research by The Innovation Group, survey of 5,284 adults) estimated Americans illegally wagered roughly $63.8 billion per year on sports with offshore and illegal bookies, costing states about $700 million in annual taxes and depriving consumers of any protection. The report found 49% of past-year sports bettors had used an illegal operator, and over half wrongly believed those operators were legal. GeoComply geolocation data showed that states which sent cease-and-desist letters to black-market operators saw legal active-account growth roughly twice as fast as non-enforcement states, indicating real migration from illegal to regulated channels.",
+            "A 2022 American Gaming Association report (research by The Innovation Group, based largely on a survey of 5,284 US adults) estimated that Americans wager $63.8 billion a year with illegal bookies and offshore sites, costing states about $700 million in annual taxes. That was four years after Murphy, with sports betting legal in 36 states and DC, and the AGA said it implied illegal operators still held nearly 40% of the US sports-betting market. The report found 49% of past-year sports bettors had placed a bet with an illegal operator, and earlier AGA research found more than half of those who bet with illegal operators believed they were betting legally. Separately, GeoComply, which supplies geolocation checks to legal sportsbooks, reported that over Super Bowl weekend 2025 active accounts grew on average twice as fast in states that had acted against illegal offshore sportsbooks as in states that had not. Its follow-up comparing five enforcement states with five similar states found 10% more year-over-year growth in active players and 39% more new accounts in August 2025.",
           side: "for" as const,
           weight: {
             sourceReliability: 7,
@@ -98,18 +98,18 @@ export const sportsBettingLegalizationData = {
             directness: 8,
           },
           source:
-            "American Gaming Association, 'Sizing the Illegal and Unregulated Gaming Markets' (2022); GeoComply enforcement-impact data",
+            "American Gaming Association, 'Sizing the Illegal and Unregulated Gaming Markets' (Nov. 2022); GeoComply Super Bowl LIX release (Feb. 2025) and enforcement analysis (Sept. 2025)",
           sourceUrl:
             "https://www.americangaming.org/new-aga-report-shows-americans-gamble-more-than-half-a-trillion-dollars-illegally-each-year/",
           reasoning:
-            "The illegal-market estimate is a survey-based extrapolation from an industry group with an interest in showing prohibition failed, so independence and replicability are moderate. But the underlying point, that a large illegal sports-betting market predated legalization and that enforcement migrates users to legal sites, is corroborated by independent GeoComply geolocation data and is the strongest evidence for the displacement (rather than induced-demand) interpretation.",
+            "The illegal-market estimate is a survey-based extrapolation from an industry group with an interest in showing how much betting sits outside the legal market, and GeoComply sells compliance technology to legal sportsbooks and says its data does not represent the whole market, so independence and replicability are moderate. The estimate also cuts two ways: it shows a large illegal market that legal books can draw from, and it shows that market was still large four years after legalization began. The enforcement comparison is the most direct evidence here for the displacement (rather than induced-demand) reading.",
         },
         {
           id: "tax-revenue-3b",
           title:
             "Legal Sports Betting Generated ~$3 Billion in State Tax Revenue in 2024, Often Earmarked for Public Programs",
           description:
-            "Across the 38 states with legal sports betting, operators paid approximately $2.99 billion in state taxes in 2024 on $13.7 billion in revenue, per Census Bureau and state-regulator data compiled by the Tax Foundation. New York alone collected roughly $1.2 billion under its 51% tax rate. Many states statutorily earmark portions for education, infrastructure, and problem-gambling treatment funds. Tax rates vary enormously, from 6.75% in Nevada and Iowa to 51% in New York, making the revenue highly sensitive to rate design.",
+            "State sports-betting taxes brought in $2.99 billion in 2024, according to a USAFacts analysis of the Census Bureau's Quarterly Summary of State and Local Tax Revenue, against $13.7 billion in sportsbook revenue reported by the American Gaming Association. New York, which taxes mobile sportsbook revenue at 51%, generated about $1.2 billion in the twelve months through September 2025 and was the only state above $1 billion. The Census category can also include horse-racing and some other wagering taxes. The Census Bureau says the money helps fund public schools, roads, highways, law enforcement and gambling-addiction treatment. Statutory rates run from 6.75% in Nevada and Iowa to 51% in New Hampshire, New York and Rhode Island, making the revenue highly sensitive to rate design.",
           side: "for" as const,
           weight: {
             sourceReliability: 8,
@@ -118,18 +118,18 @@ export const sportsBettingLegalizationData = {
             directness: 7,
           },
           source:
-            "Tax Foundation, 'Sports Betting Tax Revenue'; US Census Bureau Quarterly Summary of State and Local Tax Revenue",
+            "USAFacts, 'How much revenue does sports betting generate?' (Feb. 2026), from the US Census Bureau Quarterly Summary of State and Local Tax Revenue; Tax Foundation, 'Bets on Legal Sports Markets Pay Off Big for States, Sportsbooks, and Consumers' (Dec. 2024)",
           sourceUrl:
-            "https://taxfoundation.org/research/all/state/sports-betting-tax-revenue/",
+            "https://usafacts.org/articles/how-much-revenue-does-sports-betting-generate/",
           reasoning:
-            "The Tax Foundation is a credible, independent fiscal-policy research organization, and the underlying figures come from official Census and state-regulator data. The revenue is real and directly supports the fiscal case, but its modest size relative to state budgets, and relative to estimated financial harms, is exactly why skeptics argue it does not justify the externalities. Directness is moderate because tax revenue alone does not net out social costs.",
+            "USAFacts is a nonpartisan data publisher, the Tax Foundation is an independent fiscal-policy research organization, and the underlying figures come from official Census data. The revenue is real and directly supports the fiscal case, but its modest size relative to state budgets, and relative to estimated financial harms, is exactly why skeptics argue it does not justify the externalities. Directness is moderate because tax revenue alone does not net out social costs.",
         },
         {
           id: "regressive-extraction-ucsd",
           title:
             "Legalization Drove More Problematic Gambling Among Low-Income Bettors; 96% Lost Money",
           description:
-            "A UC San Diego Rady School of Management study analyzed five years of bank-transaction data from 717,724 online gamblers across 32 states (with ~250,000 having direct-deposit income data). It found 96% of gamblers lost money over the period and only 4% profited. Among bettors, 43% exceeded the recommended threshold of 1% of monthly income spent on gambling, 5.3% spent more than 10% of monthly income, and 3.2% spent more than 15%. The authors concluded that online-gambling legalization 'leads to far more problematic gambling among lower-income gamblers than among higher-income gamblers,' making the resulting tax revenue a regressive transfer disproportionately funded by those least able to afford it.",
+            "A UC San Diego Rady School of Management study analyzed five years of data from 32 states, including digital payment records for 717,724 online gamblers (about 250,000 of them with direct-deposit income data). It found 96% of gamblers lost money over the period and only 4% profited. Among bettors, 43% exceeded the recommended threshold of 1% of monthly income spent on gambling, 5.3% spent more than 10% of monthly income, and 3.2% spent more than 15%. The authors concluded that online-gambling legalization 'leads to far more problematic gambling among lower-income gamblers than among higher-income gamblers,' making the resulting tax revenue a regressive transfer disproportionately funded by those least able to afford it.",
           side: "against" as const,
           weight: {
             sourceReliability: 8,
@@ -142,7 +142,7 @@ export const sportsBettingLegalizationData = {
           sourceUrl:
             "https://today.ucsd.edu/story/legalized-gambling-increases-irresponsible-betting-behavior-especially-among-low-income-populations",
           reasoning:
-            "A large-sample study using actual transaction data from academic researchers at credible institutions, with strong directness to the regressivity claim. It establishes that gambling losses (and thus the tax base) are concentrated among lower-income and problem gamblers. The main limitation is that 96%-lose is inherent to the negative-sum structure of all gambling and not unique to legalization, so it indicts the activity's economics more than the legalize-vs-prohibit choice specifically.",
+            "A large-sample working paper using actual payment data from academic researchers at credible institutions, with strong directness to the regressivity claim. It establishes that gambling losses (and thus the tax base) are concentrated among lower-income and problem gamblers. The main limitation is that 96%-lose is inherent to the negative-sum structure of all gambling and not unique to legalization, so it indicts the activity's economics more than the legalize-vs-prohibit choice specifically.",
         },
       ],
     },
@@ -193,7 +193,7 @@ export const sportsBettingLegalizationData = {
           title:
             "$1 of Online Betting Cuts Net Investment by ~$0.99 (NBER, 230,000+ Households)",
           description:
-            "The NBER working paper 'Gambling Away Stability: Sports Betting's Impact on Vulnerable Households' (Baker, Balthrop, Johnson, Kotter & Pisciotta, Nov. 2024) used transaction-level data from over 230,000 households across 26 states with legal sports betting (2018-2023) in a staggered difference-in-differences design. It found that sports-betting spending does not displace other gambling or consumption, instead it significantly reduces savings, with $1 of online sports betting causing net investments to fall by about $0.99. Effects concentrated among financially constrained households: credit-card debt rose, available credit fell, and overdraft frequency increased.",
+            "The NBER working paper 'Gambling Away Stability: Sports Betting's Impact on Vulnerable Households' (Baker, Balthrop, Johnson, Kotter & Pisciotta, Nov. 2024) used transaction-level data from 230,171 households through September 2023, by which time online sports betting was live in 25 states plus DC, in a staggered difference-in-differences design. It found that sports-betting spending does not displace other gambling or consumption, instead it significantly reduces savings, with $1 of online sports betting causing net investments to fall by about $0.99. Effects concentrated among financially constrained households: credit-card debt rose, available credit fell, and overdraft frequency increased.",
           side: "against" as const,
           weight: {
             sourceReliability: 9,
@@ -205,7 +205,7 @@ export const sportsBettingLegalizationData = {
             "Baker, Balthrop, Johnson, Kotter & Pisciotta, 'Gambling Away Stability,' NBER Working Paper 33108 (2024)",
           sourceUrl: "https://www.nber.org/papers/w33108",
           reasoning:
-            "A causal (difference-in-differences) design on a very large transaction-data panel by academic economists, distributed through NBER. High on all dimensions: the near-1:1 crowd-out of investment is the single most directly damaging finding for the 'it's just harmless entertainment spending' framing. Replicability is strong because the method is standard and the data type is reproducible, though as a working paper it had not completed full peer review at time of writing.",
+            "A causal (difference-in-differences) design on a very large transaction-data panel by academic economists, distributed through NBER. High on all dimensions: the near-1:1 crowd-out of investment is the single most directly damaging finding for the 'it's just harmless entertainment spending' framing. Replicability is strong because the method is standard and the data type is reproducible, and the paper has since been published in the Journal of Financial Economics (2026).",
         },
         {
           id: "credit-scores-bankruptcy",
@@ -252,7 +252,7 @@ export const sportsBettingLegalizationData = {
           title:
             "Congressional Research Service Flags Sports Betting's Documented Consumer-Finance Harms",
           description:
-            "A Congressional Research Service report ('Sports Gambling and Consumer Finance,' IF12761) summarized for lawmakers the emerging academic evidence that legalized online sports betting is associated with reduced household savings and investment, increased credit-card debt and delinquency, and higher bankruptcy risk, with effects concentrated among financially vulnerable households. The CRS framing, a nonpartisan briefing for Congress, signals that the financial-harm findings have moved from advocacy claims into the mainstream policy-analysis literature, prompting federal interest in interventions such as advertising rules and affordability standards.",
+            "A Congressional Research Service In Focus (IF12761, issued September 2024 as 'Sports Gambling and Consumer Finance' and updated July 2026 as 'Sports Betting and Consumer Finance') summarized for lawmakers the academic evidence that legalized sports betting reduced household savings and investment, increased overdrafts and credit-card debt, lowered credit scores (by 0.3% on average after four years, and 1.0% where online betting was also allowed) and worsened bankruptcy rates, with effects most acute for low-income and financially constrained households. The CRS framing, a nonpartisan briefing for Congress, signals that the financial-harm findings have moved from advocacy claims into the mainstream policy-analysis literature. It lists bills that would restrict sports-betting advertising, set minimum federal standards and create a national self-exclusion list, and it notes that how well existing state protections work is debated.",
           side: "against" as const,
           weight: {
             sourceReliability: 8,
@@ -261,7 +261,7 @@ export const sportsBettingLegalizationData = {
             directness: 6,
           },
           source:
-            "Congressional Research Service, 'Sports Gambling and Consumer Finance' (IF12761)",
+            "Congressional Research Service, 'Sports Betting and Consumer Finance' (IF12761, Sept. 2024; updated July 2026)",
           sourceUrl: "https://www.congress.gov/crs-product/IF12761",
           reasoning:
             "The CRS is Congress's nonpartisan research arm, giving very high independence. Its value is as a neutral synthesis confirming the harm literature is taken seriously at the federal level. Directness is moderate because it summarizes others' findings rather than producing new causal evidence, and as a briefing document it reflects rather than tests the underlying studies.",
@@ -335,7 +335,7 @@ export const sportsBettingLegalizationData = {
           title:
             "Problem-Gambling Helpline Calls Surged 121% in Massachusetts the Year Online Betting Launched",
           description:
-            "Massachusetts launched online sports betting in March 2023. The state Department of Public Health reported the problem-gambling helpline received 3,050 calls in fiscal year 2023, up from 1,378 the prior year, a 121% increase, with sports-betting-specific concerns up more than 1,000%. North Carolina reported a roughly 150% spike in helpline calls after its 2024 mobile launch, with the average caller's age dropping from 42 to 37. State officials noted, however, that up to one-third of Massachusetts calls were 'non-helpline' technical-support requests for betting apps rather than crisis calls, and that legally required helpline advertising drove some of the increase.",
+            "Massachusetts launched online sports betting on March 10, 2023. The state Department of Public Health reported the problem-gambling helpline received 3,050 calls in fiscal year 2023 (July 2022 through June 2023), up from 1,378 the prior year, a 121% increase, and that callers naming sports betting as their reason for seeking help rose from 6 to 73. In North Carolina, where mobile betting launched in March 2024, state data obtained by WRAL showed helpline calls more than doubling from 68 in February to 157 in March, with April, May and June each setting monthly records going back to 2010. DPH said, however, that the Massachusetts increase likely reflected better helpline services, awareness campaigns and the helpline advertising required to accompany sports-wagering ads, and that there was 'currently no evidence' it was a direct result of more problem gambling; the director of its problem-gambling office said one-third of the calls were 'non-helpline calls,' many from bettors seeking technical help with betting apps.",
           side: "against" as const,
           weight: {
             sourceReliability: 8,
@@ -344,18 +344,18 @@ export const sportsBettingLegalizationData = {
             directness: 7,
           },
           source:
-            "Massachusetts DPH Office of Problem Gambling Services FY23 report; North Carolina problem-gambling program data",
+            "Massachusetts Department of Public Health, 'DPH report shows uptick in calls to state's problem gambling helpline' (May 15, 2024); CDC Gaming / State House News Service; WRAL (Aug. 23, 2024) for North Carolina",
           sourceUrl:
-            "https://www.cbsnews.com/boston/news/massachusetts-gambling-addiction-sports-betting/",
+            "https://www.mass.gov/news/dph-report-shows-uptick-in-calls-to-states-problem-gambling-helpline",
           reasoning:
-            "Official state public-health data with strong directness to the addiction-externality claim, and the timing (calls spiking exactly when mobile betting launched) supports causation. The state's own caveat, that mandated helpline advertising and technical-support calls inflate the count, is itself important nuance that cuts toward the proponent rebuttal, which is why this evidence is genuinely double-edged rather than purely 'against.'",
+            "Official state public-health data with strong directness to the addiction-externality claim, and the timing (calls spiking exactly when mobile betting launched) is suggestive. The state's own caveat, that mandated helpline advertising and technical-support calls inflate the count, and that it sees no evidence yet of more problem gambling, is itself important nuance that cuts toward the proponent rebuttal, which is why this evidence is genuinely double-edged rather than purely 'against.'",
         },
         {
           id: "integrity-monitoring-caught-fixing",
           title:
             "Legal-Market Monitoring Detected Real Match-Fixing That Offshore Books Would Have Hidden",
           description:
-            "Integrity-monitoring firms embedded in the regulated market detected the manipulation they were built to catch. An unusual six-point line shift before a March 2024 Temple game triggered U.S. Integrity to alert its sportsbook clients, helping expose betting violations; the NCAA later found former Temple guard Hysier Miller placed 42 bets including 23 Owls games and ruled him permanently ineligible. A Nevada sportsbook flagged suspicious prop bets that led to Fresno State and San Jose State player bans. Over a roughly one-year span the NCAA opened integrity investigations into about 40 athletes across 20 schools, with 11 found to have bet on their own performances or manipulated games, detections made possible because legal books are required to report anomalies.",
+            "Monitoring inside the regulated market has flagged the conduct it was built to catch. A Nevada sportsbook operator flagged three prop bets on the under for Fresno State forward Mykell Robinson in a January 7, 2025 game; the NCAA found Robinson altered his performance so the bets would win and in September 2025 ruled him, a teammate and a San Jose State player permanently ineligible. An unusual six-point line move before a March 7, 2024 UAB-Temple game triggered U.S. Integrity to alert its sportsbook clients; the NCAA later found former Temple guard Hysier Miller placed 42 parlay bets covering 23 Temple games, three of them against his own team, and ruled him permanently ineligible, though his attorney said the NCAA found no evidence he shaved points. During 2025 the NCAA ruled more than a dozen players from seven schools ineligible for betting violations, and in October 2025 it said it had opened cases into about 30 current and former men's basketball players.",
           side: "for" as const,
           weight: {
             sourceReliability: 8,
@@ -364,11 +364,11 @@ export const sportsBettingLegalizationData = {
             directness: 7,
           },
           source:
-            "NCAA enforcement announcements (2024-2025); U.S. Integrity / sportsbook alert reporting (ESPN)",
+            "ESPN reporting on NCAA rulings: Temple (Nov. 21, 2025) and Fresno State / San Jose State (Sept. 2025)",
           sourceUrl:
             "https://www.espn.com/mens-college-basketball/story/_/id/47049132/ncaa-former-temple-men-basketball-player-bet-team",
           reasoning:
-            "These are documented, prosecuted cases where regulated-market monitoring exposed manipulation, directly supporting the 'transparency protects integrity' argument. The evidence is genuinely two-sided: it also shows that legal prop-bet liquidity created the manipulation incentive in the first place. It supports the proponent claim that detection improved under legalization, while implicitly conceding the skeptic point that the legal market expanded the attack surface.",
+            "These are documented NCAA cases where regulated-market monitoring flagged suspicious betting, one of them a confirmed case of a player manipulating his own performance, directly supporting the 'transparency protects integrity' argument. The evidence is genuinely two-sided: it also shows that legal prop-bet liquidity created the manipulation incentive in the first place. It supports the proponent claim that detection improved under legalization, while implicitly conceding the skeptic point that the legal market expanded the attack surface.",
         },
         {
           id: "public-support-regulated-market",

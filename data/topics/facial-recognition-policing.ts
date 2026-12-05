@@ -71,7 +71,7 @@ export const facialRecognitionPolicingData = {
           id: "nist-8280-bias",
           title: "NIST Found 10-100x Higher False Positives for Faces of Color",
           description:
-            "NIST's FRVT Part 3: Demographic Effects (NISTIR 8280, 2019) evaluated 189 algorithms and found false-positive rates 10 to 100 times higher for Asian and African American faces than white faces in one-to-one matching; in one-to-many matching the highest false positives were for African American women, the error most likely to generate a false suspect.",
+            "NIST's FRVT Part 3: Demographic Effects (NISTIR 8280, 2019) evaluated 189 algorithms and found that in one-to-one matching false-positive rates for Asian and African American faces were often 10 to 100 times higher than for white faces, depending on the algorithm; in one-to-many matching false positives were higher for African American women, the error most likely to generate a false suspect.",
           side: "for" as const,
           weight: {
             sourceReliability: 10,
@@ -109,7 +109,7 @@ export const facialRecognitionPolicingData = {
           id: "nist-accuracy-gains",
           title: "Best Algorithms Are Near-Perfect, but Accuracy Gains Don't Erase Bias",
           description:
-            "Ongoing NIST testing shows recognition error fell roughly threefold from 2020 to 2025, with the top mugshot-identification algorithm reaching a ~0.13% false-negative rate. But the FAS analysis cautions that these accuracy gains do not reliably reduce demographic bias: as overall error falls the absolute disparity between groups may shrink while the relative disparity persists, and across vendors bias reduction is uneven: some companies have lowered both absolute and relative bias while others have not, or have grown more biased.",
+            "Ongoing NIST testing shows one-to-one verification error fell roughly threefold from 2020 to 2025, with the best system missing about 0.13% of true matches at a 0.003% false-positive setting, and error on mugshot identification fell about fivefold over the same period. But the FAS analysis cautions that these accuracy gains do not reliably reduce demographic bias: as overall error falls the absolute disparity between groups may shrink while the relative disparity persists, and across vendors bias reduction is uneven: some companies have lowered both absolute and relative bias while others have not, or have grown more biased.",
           side: "against" as const,
           weight: {
             sourceReliability: 9,
@@ -118,7 +118,7 @@ export const facialRecognitionPolicingData = {
             directness: 6,
           },
           source:
-            "NIST Face Recognition Technology Evaluation (FRTE/FRVT) ongoing reports; summarized in Federation of American Scientists, 'Face Recognition Performance, Bias, and the Limits of Technical Fixes' (Jacobs & Stephenson, 2026)",
+            "NIST Face Recognition Technology Evaluation (FRTE/FRVT) ongoing reports; summarized in Federation of American Scientists, 'Face Recognition Performance, Bias, and the Limits of Technical Fixes' (Jacobs & Stephenson, May 2026)",
           sourceUrl: "https://fas.org/publication/face-recognition-bias/",
           reasoning:
             "Reflects real, independently measured accuracy gains in lab conditions. Directness is discounted because laboratory accuracy on clean gallery images overstates performance on the low-quality probe images (CCTV, partial faces) typical of investigations, and 'best algorithm' results do not describe what every agency actually buys and runs.",
@@ -196,7 +196,7 @@ export const facialRecognitionPolicingData = {
           source:
             "Clare Garvie, 'A Forensic Without the Science: Face Recognition in U.S. Criminal Investigations,' Georgetown Law Center on Privacy & Technology (2022)",
           sourceUrl:
-            "https://www.law.georgetown.edu/privacy-technology-center/publications/a-forensic-without-the-science-face-recognition-in-u-s-criminal-investigations/",
+            "https://www.law.georgetown.edu/privacy-technology-center/research/a-forensic-without-the-science-face-recognition-in-u-s-criminal-investigations/",
           reasoning:
             "A rigorous legal-technical analysis from a leading research center, directly addressing the lead-vs-proof gap that drives wrongful arrests. Weights are moderate because it is an advocacy-aligned report rather than a peer-reviewed study or controlled dataset, and its central claim about prevalence is acknowledged to be unquantified.",
         },
@@ -260,9 +260,9 @@ export const facialRecognitionPolicingData = {
       evidence: [
         {
           id: "gao-training-gap",
-          title: "GAO: ~60,000 Federal Searches Run Without Training or Policy",
+          title: "GAO: ~60,000 Federal Searches Run Before Any Training Requirement",
           description:
-            "GAO found that seven DHS and DOJ law-enforcement agencies used facial-recognition services without requiring staff training (only two had such requirements by April 2023), cumulatively conducting about 60,000 searches before training was in place, and that four of the seven lacked policies specifically protecting civil rights and civil liberties.",
+            "GAO found that seven DHS and DOJ law-enforcement agencies initially used facial-recognition services without requiring staff training (only two required it as of April 2023). The six agencies with available data cumulatively ran about 60,000 searches while they had no training requirement, and four of the seven lacked policies or guidance specific to facial recognition that address civil rights and civil liberties.",
           side: "for" as const,
           weight: {
             sourceReliability: 9,
@@ -280,7 +280,7 @@ export const facialRecognitionPolicingData = {
           id: "state-sole-basis-laws",
           title: "States Now Bar Match-Only Arrests While Allowing Corroborated Leads",
           description:
-            "Several states have enacted targeted limits rather than bans. Virginia's facial-recognition statute (in force through June 30, 2026) provides that a match shall not be included in an affidavit to establish probable cause for an arrest or search warrant; a revised version effective July 1, 2026 instead requires deployments to be expressly authorized by statute. California separately prohibits using a facial-recognition match as the sole basis for an arrest, search, or warrant affidavit, preserving the tool as a corroborated lead.",
+            "Several states have enacted targeted limits rather than bans. Virginia's facial-recognition statute, as in force until July 1, 2026, provided that a match shall not be included in an affidavit to establish probable cause for an arrest or search warrant; the version effective July 1, 2026 instead bars local agencies from buying or deploying the technology unless a statute expressly authorizes it. Maryland separately provides that facial-recognition results may not serve as the sole basis to establish probable cause and must be supported by additional, independently obtained evidence, preserving the tool as a corroborated lead.",
           side: "against" as const,
           weight: {
             sourceReliability: 8,
@@ -289,11 +289,11 @@ export const facialRecognitionPolicingData = {
             directness: 6,
           },
           source:
-            "Code of Virginia § 15.2-1723.2 (facial recognition technology; approval and use limits); California Penal Code provisions on facial recognition as sole basis",
+            "Code of Virginia § 15.2-1723.2 (facial recognition technology; approval); Maryland Code, Criminal Procedure § 2-502",
           sourceUrl:
             "https://law.lis.virginia.gov/vacode/title15.2/chapter17/section15.2-1723.2/",
           reasoning:
-            "Primary statutory text showing that 'restriction' can mean calibrated regulation that keeps corroborated use legal, undercutting the claim that the only options are ban or unfettered use. Independence is moderate because Virginia's affidavit restriction is being narrowed as of July 1, 2026, so it partly illustrates regulatory instability; directness is moderate because it demonstrates the existence of a middle path rather than measuring its effectiveness, which remains to be evaluated.",
+            "Primary statutory text showing that 'restriction' can mean calibrated regulation that keeps corroborated use legal, undercutting the claim that the only options are ban or unfettered use. Independence is moderate because Virginia's affidavit restriction gave way to a different rule on July 1, 2026, so it partly illustrates regulatory instability; directness is moderate because it demonstrates the existence of a middle path rather than measuring its effectiveness, which remains to be evaluated.",
         },
       ],
     },
