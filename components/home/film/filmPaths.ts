@@ -75,7 +75,7 @@ export function loadOrder(count: number): number[] {
 /**
  * How many entries of `loadOrder` make the first pass: both ends, every 16th
  * frame and the opening run. They are fetched once the page has loaded; the
- * rest wait for the first scroll (or a few idle seconds), so a visitor who
+ * rest wait for the first scroll, so a visitor who
  * never scrolls does not download the whole film.
  */
 export function firstPassLength(count: number): number {

@@ -73,7 +73,6 @@ describe("early dynamic-route 404 policy", () => {
     "/",
     "/topics",
     "/blog",
-    "/api/analysis/not-a-uuid",
     "/api/auth/session",
     "/_next/static/chunk.js",
     "/icon.png",

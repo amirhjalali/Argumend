@@ -1,3 +1,4 @@
+import { PayloadTooLargeError, payloadTooLarge, readJsonBody } from "@/lib/requestBody";
 import { NextRequest, NextResponse } from "next/server";
 import { createRequestId } from "@/lib/disagreement/errors";
 import { handleDisagreementError } from "@/lib/disagreement/http";
@@ -40,8 +41,9 @@ export async function POST(request: NextRequest) {
 
   let raw: unknown;
   try {
-    raw = await request.json();
-  } catch {
+    raw = await readJsonBody(request, 512 * 1024);
+  } catch (error) {
+    if (error instanceof PayloadTooLargeError) return payloadTooLarge(requestId);
     return NextResponse.json(
       { error: "The request could not be understood.", code: "INVALID_REQUEST", requestId },
       { status: 400, headers: { "x-request-id": requestId } },

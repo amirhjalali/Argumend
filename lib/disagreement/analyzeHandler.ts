@@ -1,3 +1,4 @@
+import { PayloadTooLargeError, payloadTooLarge, readJsonBody } from "@/lib/requestBody";
 import { NextRequest, NextResponse } from "next/server";
 import { DISAGREEMENT_PROMPT_VERSION } from "@/lib/disagreement/constants";
 import { analyzeDisagreement } from "@/lib/disagreement/analyze";
@@ -68,8 +69,9 @@ export function createDisagreementAnalyzeHandler(deps: DisagreementAnalyzeHandle
 
     let raw: unknown;
     try {
-      raw = await request.json();
-    } catch {
+      raw = await readJsonBody(request, 128 * 1024);
+    } catch (error) {
+      if (error instanceof PayloadTooLargeError) return payloadTooLarge(requestId);
       if (request.signal.aborted) return requestAborted(requestId);
       return NextResponse.json(
         { error: "The request could not be understood.", code: "INVALID_REQUEST", requestId },

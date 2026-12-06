@@ -5,6 +5,7 @@ export const HealthResponseSchema = z.object({
   ready: z.boolean(),
   mode: z.enum(["offline", "live-enabled"]),
   checks: z.object({
+    database: z.enum(["ok", "unconfigured", "error"]),
     static_content: z.enum(["ok", "unavailable"]),
   }),
   /** Every map on the site, the number the home page and the paste box give (data/topicIndex.ts MAP_COUNT). */

@@ -43,14 +43,11 @@ describe("GET /api/v1/topics", () => {
     expect(typeof topic.title).toBe("string");
     expect(typeof topic.category).toBe("string");
     expect(typeof topic.status).toBe("string");
-    expect(typeof topic.balance).toBe("number");
     expect(typeof topic.weight).toBe("number");
-    expect(["settled", "contested", "moderate", "open"]).toContain(
-      topic.verdict.quadrant
-    );
-    expect(typeof topic.confidence_score).toBe("number");
-    expect(topic.confidence_score).toBe(topic.balance);
-    expect(body.deprecated_fields.confidence_score).toContain("Deprecated");
+    for (const field of ["balance", "verdict", "confidence_score"]) {
+      expect(topic).not.toHaveProperty(field);
+    }
+    expect(body).not.toHaveProperty("deprecated_fields");
     // url is absolute and points back to the canonical topic page.
     expect(topic.url).toBe(`${SITE_URL}/topics/${topic.id}`);
     expect(topic.url.startsWith("https://")).toBe(true);

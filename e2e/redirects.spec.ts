@@ -29,7 +29,7 @@ for (const [from, to] of REDIRECTS) {
   });
 }
 
-for (const prefix of ["/api/v1/topics", "/api/og", "/api/verdict-card"]) {
+for (const prefix of ["/api/v1/topics", "/api/og"]) {
   test(`${prefix} rejects malformed path encoding before route dispatch`, async ({ request }) => {
     for (const id of ["%", "%ZZ", "%C3%28", "%E0%A4"]) {
       const response = await request.get(`${prefix}/${id}`, { maxRedirects: 0 });

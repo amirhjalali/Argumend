@@ -18,7 +18,7 @@ export function GET() {
     name: "Argumend Public API",
     version: "1",
     description:
-      "Read-only access to Argumend's analyzed debate topics, positions, evidence, cruxes, evidence balance, weight, and verdicts. Free, no API key, CORS-enabled.",
+      "Read-only access to Argumend's analyzed debate topics, positions, evidence, cruxes, and evidence weight. Free, no API key, CORS-enabled.",
     documentation: `${SITE_URL}/api/v1`,
     website: `${SITE_URL}/about`,
     map_count: MAP_COUNT,

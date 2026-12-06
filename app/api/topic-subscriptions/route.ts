@@ -1,3 +1,4 @@
+import { PayloadTooLargeError, payloadTooLarge, readJsonBody } from "@/lib/requestBody";
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { rateLimit } from "@/lib/rate-limit";
@@ -101,8 +102,9 @@ export async function POST(req: NextRequest) {
 
     let raw: unknown;
     try {
-      raw = await req.json();
-    } catch {
+      raw = await readJsonBody(req, 4 * 1024);
+    } catch (error) {
+      if (error instanceof PayloadTooLargeError) return payloadTooLarge();
       return NextResponse.json(
         { error: "Invalid JSON body", code: "INVALID_JSON" },
         { status: 400 },

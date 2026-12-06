@@ -4,7 +4,6 @@ import { describe, expect, it } from "vitest";
 
 const routesThatMustNotLoadTheFullCorpus = [
   "app/api/og/[id]/route.tsx",
-  "app/api/verdict-card/[topicId]/route.tsx",
   "app/api/v1/topics/[id]/route.ts",
   "app/embed/[topicId]/page.tsx",
   "app/page.tsx",

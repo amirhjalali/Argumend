@@ -1,3 +1,4 @@
+import { PayloadTooLargeError, payloadTooLarge, readJsonBody } from "@/lib/requestBody";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getDb } from "@/lib/db/index";
@@ -47,7 +48,7 @@ export async function POST(request: NextRequest) {
   let email: string;
   let source: string | undefined;
   try {
-    const raw = await request.json();
+    const raw = await readJsonBody(request, 4 * 1024);
     const parseResult = NewsletterRequestSchema.safeParse(raw);
     if (!parseResult.success) {
       const firstError = parseResult.error.issues[0]?.message || "Invalid request";
@@ -55,7 +56,8 @@ export async function POST(request: NextRequest) {
     }
     email = parseResult.data.email;
     source = parseResult.data.source;
-  } catch {
+  } catch (error) {
+    if (error instanceof PayloadTooLargeError) return payloadTooLarge();
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }
 

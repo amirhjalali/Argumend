@@ -23,7 +23,6 @@ import { topicSummaries, type TopicSummary } from "@/data/topicIndex";
 import { apiJson, corsPreflight, methodNotAllowed, SITE_URL } from "../_shared/http";
 import {
   DEFAULT_TOPIC_LIMIT,
-  DEPRECATED_TOPIC_FIELDS,
   TopicListQuerySchema,
   TopicListResponseSchema,
 } from "./_schemas";
@@ -37,12 +36,7 @@ function toApiTopic(t: TopicSummary) {
     meta_claim: t.meta_claim,
     category: t.category,
     status: t.status,
-    balance: t.balance,
     weight: t.weight,
-    verdict: t.verdict,
-    // Deprecated compatibility alias. It is intentionally derived from the
-    // canonical balance field rather than read as an independent score.
-    confidence_score: t.balance,
     pillarCount: t.pillarCount,
     evidenceCount: t.evidenceCount,
     tags: t.tags,
@@ -95,7 +89,6 @@ export async function GET(request: NextRequest) {
     limit,
     offset,
     topics: page.map(toApiTopic),
-    deprecated_fields: DEPRECATED_TOPIC_FIELDS,
   });
 
   return apiJson(response);
