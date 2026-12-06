@@ -1,33 +1,20 @@
-# Repository Guidelines
+# Argumend
 
-## Project Shape
+## Invariants (Never Violate)
 
-Argumend is a Next.js app for AI-powered argument mapping. The product defaults to offline/programmatic behavior, with live model-backed analysis, debate, and judging behind explicit environment flags.
+- Never name a winner, show a rationality score, or imply a verdict in UI or copy.
+- Keep offline mode working without API keys or a database; never silently fall back to offline parsing after a live-model failure.
+- Never log or persist pasted user text; never send user text to a third party unless its explicit opt-in env flag is enabled.
+- Every factual figure needs a linked originating source covering the event; never fabricate quotes, positions, or claims about "every map".
 
-## Commands
+## Fast Verification
+
+Run targeted checks while iterating (Vitest, never `bun test`):
 
 ```bash
-bun install
-bun dev
-bun run lint
-bun run test:ci
-bun run build
+./node_modules/.bin/tsc --noEmit
+./node_modules/.bin/eslint <changed-files> --max-warnings=0
+./node_modules/.bin/vitest run <changed-tests> lib/copyStyle.test.ts lib/designSystemGuard.test.ts lib/clientServerBoundary.test.ts lib/apiRouteGuard.test.ts
 ```
 
-## Change Rules
-
-- Keep offline mode working without API keys or a database.
-- Use typed schemas for model, API, and graph data boundaries.
-- Do not import database clients eagerly in code paths that should work offline.
-- Update `README.md` when setup, runtime flags, or core product behavior changes.
-- Leave untracked research and scratch files alone unless the task explicitly targets them.
-
-## Copy Style
-
-Applies to every new or edited string a reader sees: UI copy, map data, blog posts, guides, docs, alt text, commit messages. The full version is in `CLAUDE.md` under "Copy Style".
-
-- No em dashes (U+2014). Reword with a comma, colon, period or parentheses. Do not substitute " - ", "--" or an en dash. `lib/copyStyle.test.ts` ratchets this per file against `lib/copyStyle.baseline.json`: counts may only go down, so lower the baseline when you remove some.
-- Never use amber or tangerine colors.
-- Argumend never names a winner, and copy must not imply one.
-- Do not claim "every map" follows a process unless that is true of every map.
-- Every figure needs a linked source that states it, cited to the report that originated it.
+Run full `bun run test:ci` and `bun run build` before opening a PR.
