@@ -158,9 +158,9 @@ export const aiReplacingDoctorsData = {
         },
         {
           id: "goh-llm-rct",
-          title: "Randomized Trial (JAMA Network Open, 2024): GPT-4 Alone Beat Doctors on Diagnostic Reasoning; Doctors With GPT-4 Did Not Improve",
+          title: "Diagnostic Reasoning Trial (JAMA Network Open, 2024): Physician Scores Were 76% With GPT-4 and 74% With Conventional Resources",
           description:
-            "Goh and colleagues randomized 50 physicians (26 attendings, 24 residents) to diagnose clinical vignettes with GPT-4 or with conventional resources. The median diagnostic reasoning score was 76% with the model and 74% without, a difference that was not significant. 'The LLM alone scored 16 percentage points' higher than the conventional-resources group, with a median of 92%.",
+            "Goh and colleagues randomized 50 physicians (26 attendings and 24 residents) to assess clinical vignettes with access to GPT-4 or with conventional resources alone. Median diagnostic reasoning scores were 76% and 74%, respectively. The adjusted difference was 2 percentage points and was statistically inconclusive. An exploratory comparison estimated that GPT-4 alone scored 16 percentage points higher than physicians using conventional resources alone.",
           side: "for" as const,
           weight: {
             sourceReliability: 8,
@@ -169,15 +169,15 @@ export const aiReplacingDoctorsData = {
             directness: 6,
           },
           source: "Goh et al., 'Large Language Model Influence on Diagnostic Reasoning: A Randomized Clinical Trial', JAMA Network Open (28 October 2024)",
-          sourceUrl: "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2825395",
+          sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11519755/",
           reasoning:
-            "Independent and randomized. It cuts in an uncomfortable direction for 'doctor plus AI' as the answer: the model alone did best. It used written vignettes, not live patients, with 50 physicians, so it measures reasoning on paper rather than care.",
+            "The randomized comparison tested physician access to GPT-4 using written vignettes. The standalone model comparison was exploratory, and the study measured reasoning scores on those cases.",
         },
         {
           id: "healthbench-physicians",
-          title: "OpenAI HealthBench (May 2025): Physicians 'No Longer Improved' on Answers From the April 2025 Models",
+          title: "OpenAI HealthBench (May 2025): Physician Revisions Showed No Observed Gain on Tested Answers From o3 and GPT-4.1",
           description:
-            "HealthBench includes 5,000 realistic health conversations, built with 262 physicians from 60 countries and graded on physician-written rubrics. Physicians given answers from September 2024 models could improve them, but when given answers from OpenAI's April 2025 models, 'physicians' responses no longer improved over the responses from the newer models.' Both the models and model-assisted physicians beat physicians writing alone.",
+            "HealthBench includes 5,000 realistic health conversations graded using rubrics written by 262 physicians who had collectively practiced in 60 countries. In the September 2024 model comparison, physicians with access to model answers scored higher than the models alone. In that comparison, both sets of answers scored higher than answers from physicians working without a reference. In a separate comparison using o3 and GPT-4.1, OpenAI found no improvement from physician revisions on the examples it tested.",
           side: "for" as const,
           weight: {
             sourceReliability: 6,
@@ -192,9 +192,9 @@ export const aiReplacingDoctorsData = {
         },
         {
           id: "radiology-outperformance",
-          title: "Google Health in Nature (2020): AI Cut Mammogram False Negatives 9.4% and Beat All Six Radiologists in a Reader Study",
+          title: "Google Health in Nature (2020): AI False-Negative Rate Was 9.4 Percentage Points Lower on a US Mammography Dataset",
           description:
-            "McKinney and colleagues showed an AI system reduced false positives by 5.7% and false negatives by 9.4% (absolute) against the first reader on a US mammography dataset, and outperformed all six radiologists in a reader study.",
+            "On a retrospective US mammography dataset, the AI system had a false-positive rate 5.7 percentage points lower and a false-negative rate 9.4 points lower than the first reader. In a separate experiment with six radiologists, the area under the ROC curve was 11.5 percentage points higher for the system than for the average radiologist.",
           side: "for" as const,
           weight: {
             sourceReliability: 9,

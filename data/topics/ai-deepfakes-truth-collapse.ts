@@ -375,9 +375,9 @@ export const aiDeepfakesTruthCollapseData = {
         },
         {
           id: "take-it-down-act",
-          title: "TAKE IT DOWN Act, Law Since 19 May 2025: Platforms Must Remove Non-Consensual Intimate Images, Real or AI-Made, Within 48 Hours",
+          title: "TAKE IT DOWN Act: Covered Platforms Have 48 Hours to Act on Valid Removal Requests",
           description:
-            "The TAKE IT DOWN Act (Public Law 119-12) 'prohibits the nonconsensual online publication of intimate visual depictions of individuals, both authentic and computer-generated', with criminal penalties including prison. Covered platforms must set up a process for victims to request removal and 'must remove such depictions within 48 hours of notification.'",
+            "The TAKE IT DOWN Act (Public Law 119-12), enacted on 19 May 2025, makes certain nonconsensual online disclosures of real or digitally forged intimate images punishable by fines or imprisonment. It gave covered platforms one year from enactment to set up a removal process. Platforms must remove the depiction within 48 hours of receiving a valid request from the person depicted or their authorized representative.",
           side: "against" as const,
           weight: {
             sourceReliability: 9,
@@ -385,10 +385,10 @@ export const aiDeepfakesTruthCollapseData = {
             replicability: 6,
             directness: 4,
           },
-          source: "Congress.gov, S.146, TAKE IT DOWN Act, CRS summary of Public Law 119-12 (19 May 2025)",
-          sourceUrl: "https://www.congress.gov/bill/119th-congress/senate-bill/146",
+          source: "TAKE IT DOWN Act, Public Law 119-12, sections 2 and 3 (19 May 2025)",
+          sourceUrl: "https://www.govinfo.gov/content/pkg/PLAW-119publ12/pdf/PLAW-119publ12.pdf",
           reasoning:
-            "Shows the law adapting to the most common deepfake harm. It addresses harassment after the fact rather than trust in news or evidence, and its effect depends on enforcement, so it bears on the crux only indirectly.",
+            "The law gives people a way to request removal of nonconsensual intimate images. It addresses harassment after the fact rather than trust in news or evidence, and its effect depends on enforcement, so it bears on the crux only indirectly.",
         },
         {
           id: "deepfake-fraud-financial-losses",

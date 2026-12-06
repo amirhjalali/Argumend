@@ -75,9 +75,9 @@ export const aiTherapyChatbotsData = {
       evidence: [
         {
           id: "therabot-rct",
-          title: "Dartmouth Therabot Trial (NEJM AI, March 2025): Depression Symptoms Down 51% vs. Waitlist in 210 Adults",
+          title: "Dartmouth Therabot Trial (NEJM AI, March 2025): Symptom Changes at Eight Weeks in 210 Adults",
           description:
-            "Dartmouth researchers ran the first randomized controlled trial of a fine-tuned generative-AI therapy chatbot. Across 210 adults with major depressive disorder, generalized anxiety disorder or high risk for eating disorders, the Therabot group showed a 51% average reduction in depression symptoms, 31% in anxiety, and 19% in body-image and weight concerns relative to a waitlist over eight weeks. Participants used the bot for about six hours on average, often starting conversations unprompted, and rated their bond with it at levels 'in line with what patients report for in-person providers.' Clinicians monitored the conversations throughout.",
+            "Dartmouth researchers randomly assigned 210 adults with clinically significant symptoms of depression or anxiety, or high risk for an eating disorder, to a four-week Therabot intervention or a waitlist. At eight weeks, the Therabot group showed larger reductions in symptoms than the waitlist group across all three measures.",
           side: "for" as const,
           weight: {
             sourceReliability: 8,
@@ -86,9 +86,9 @@ export const aiTherapyChatbotsData = {
             directness: 8,
           },
           source: "Heinz et al., 'Randomized Trial of a Generative AI Chatbot for Mental Health Treatment', NEJM AI (2025)",
-          sourceUrl: "https://ai.nejm.org/doi/full/10.1056/AIoa2400802",
+          sourceUrl: "https://doi.org/10.1056/AIoa2400802",
           reasoning:
-            "The best direct evidence that generative AI can produce clinically meaningful symptom change. It is one eight-week trial against a waitlist, not a therapist, with no long follow-up, by the team that built the bot, which was supervised by clinicians, unlike the consumer chatbots most people use.",
+            "The developers tested Therabot with research-team oversight and followed participants for eight weeks. The waitlist comparison leaves open how Therabot would compare with a therapist.",
         },
         {
           id: "woebot-rct",

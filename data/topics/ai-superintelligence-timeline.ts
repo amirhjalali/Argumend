@@ -376,9 +376,9 @@ export const aiSuperintelligenceTimelineData = {
         },
         {
           id: "no-world-model",
-          title: "LeCun 2022: language models lack the world models animals use to plan",
+          title: "LeCun 2022: common sense learned from text alone can be shallow",
           description:
-            "Yann LeCun argues that systems trained to predict text have no grounded model of physics, cause and space, and that reaching human-level intelligence will need architectures that learn such models from observation.",
+            "Yann LeCun argues that systems can acquire substantial knowledge from text alone, but that the common sense they learn this way can be shallow and disconnected from physical reality. He proposes learning world models through observation to support prediction and planning.",
           side: "against" as const,
           weight: {
             sourceReliability: 6,
@@ -388,7 +388,7 @@ export const aiSuperintelligenceTimelineData = {
           },
           source:
             "LeCun 2022, 'A Path Towards Autonomous Machine Intelligence' (position paper, OpenReview)",
-          sourceUrl: "https://openreview.net/pdf?id=BZ5a1r-kVsf",
+          sourceUrl: "https://openreview.net/pdf/315d43ba26f55357a84cec9a7ed15a6610094f79.pdf#page=45",
           reasoning:
             "A serious argument from a Turing Award winner, but a position paper rather than a result, and multimodal models have since closed some of the gaps it names.",
         },
@@ -490,9 +490,9 @@ export const aiSuperintelligenceTimelineData = {
         },
         {
           id: "interpretability-breakthroughs",
-          title: "Bricken et al. 2023: readable features recovered from a small model, far from checking a model's goals",
+          title: "Bricken et al. 2023: interpretable features in a one-layer language model",
           description:
-            "Researchers recovered human-interpretable features and some circuits from a small language model, a first step toward checking a model's goals from the inside. A release gate that waits for goal-checking would be waiting on tools at this stage.",
+            "Researchers identified human-interpretable features in a small, one-layer language model. They observed interacting features that behaved like finite-state automata.",
           side: "against" as const,
           weight: {
             sourceReliability: 7,
@@ -505,7 +505,7 @@ export const aiSuperintelligenceTimelineData = {
           sourceUrl:
             "https://transformer-circuits.pub/2023/monosemantic-features/index.html",
           reasoning:
-            "Immature goal-checking delays deployment only if someone requires it before release, which is the open question.",
+            "For a release policy that requires checking a model's goals, the open question is whether methods like this can support that check.",
         },
       ],
     },
