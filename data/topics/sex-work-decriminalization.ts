@@ -102,7 +102,7 @@ export const sexWorkDecriminalizationData = {
           id: "nz-worker-survey-rights",
           title: "90%+ of NZ Sex Workers Said Reform Gave Them Rights",
           description:
-            "The Christchurch School of Medicine survey of 772 sex workers (the primary data behind the NZ review) found over 90% believed the Act gave them employment, legal, and health-and-safety rights; 64% felt more able to refuse a client; and 57% said police attitudes improved.",
+            "The Christchurch School of Medicine survey of 772 sex workers (the primary data behind the NZ review) found over 90% were aware the Act gave them increased employment, legal, and health-and-safety rights. Among those who had worked before the law change, 64.8% felt more able to refuse a client and 57.3% said police attitudes had changed for the better.",
           side: "for" as const,
           weight: {
             sourceReliability: 8,
@@ -111,7 +111,7 @@ export const sexWorkDecriminalizationData = {
             directness: 8,
           },
           source:
-            "Abel G, Fitzgerald L, Brunton C. 'The Impact of the Prostitution Reform Act on the Health and Safety Practices of Sex Workers' (Christchurch School of Medicine, Univ. of Otago, 2007), survey of 772 workers",
+            "Abel G, Fitzgerald L, Brunton C. 'The Impact of the Prostitution Reform Act on the Health and Safety Practices of Sex Workers', report to the Prostitution Law Review Committee (Univ. of Otago, Christchurch, Nov 2007), survey of 772 workers",
           sourceUrl:
             "https://www.otago.ac.nz/__data/assets/pdf_file/0027/248760/pdf-811-kb-018607.pdf",
           reasoning:
@@ -121,7 +121,7 @@ export const sexWorkDecriminalizationData = {
           id: "cho-dreher-trafficking",
           title: "Cross-National Study: Legal Prostitution Linked to More Trafficking Inflows",
           description:
-            "Using UNODC data across roughly 150 countries, Cho, Dreher & Neumayer found that, on average, countries where prostitution is legal report larger human-trafficking inflows, the market-expansion ('scale') effect outweighing any substitution away from coerced workers.",
+            "Using a UNODC index of reported trafficking inflows (collected 1996-2003, scored 0 to 5) for a cross-section of up to 150 countries, Cho, Dreher & Neumayer found that, 'On average, countries where prostitution is legal experience larger reported human trafficking inflows', the market-expansion ('scale') effect outweighing any substitution away from coerced workers.",
           side: "against" as const,
           weight: {
             sourceReliability: 7,
@@ -134,13 +134,13 @@ export const sexWorkDecriminalizationData = {
           sourceUrl:
             "https://www.sciencedirect.com/science/article/abs/pii/S0305750X12001453",
           reasoning:
-            "Peer-reviewed, independent, replication data public (reliability/independence high). But directness is low (5): it studies legalization, not full decriminalization, and the meta-claim is about health/safety, not trafficking volume. The UNODC itself warns its figures are reported cases, not victim counts, so cross-country measurement error is severe, the authors themselves hedge causal interpretation.",
+            "Peer-reviewed, independent, replication data public (reliability/independence high). But directness is low (5): it studies legalization, not full decriminalization, and the meta-claim is about health/safety, not trafficking volume. The index measures how often trafficking into a country was reported, not how many victims there were: the authors write that their dependent variable 'does not reflect actual trafficking flows, and needs to be interpreted cautiously', and that a cross-section cannot show whether legalizing would raise trafficking afterward. The data stop in 2003, the year New Zealand decriminalized.",
         },
         {
           id: "germany-legalization-critique",
-          title: "Germany's 2002 Legalization Widely Judged a Policy Failure",
+          title: "German Government's Own 2007 Evaluation: the 2002 Prostitution Act Met Its Goals 'Only to a Limited Degree'",
           description:
-            "Germany's 2002 law aimed to improve conditions and curb exploitation; a planned brothel-licensing regime was never implemented and many states revoked warrantless police search powers. German lawmakers across parties later concluded the law did not achieve its protective goals, prompting the 2017 Prostitute Protection Act.",
+            "Germany's 2002 Prostitution Act aimed to let prostitutes enforce their pay, give them access to social insurance, improve working conditions, ease leaving prostitution and curb related crime. The Federal Government's 2007 evaluation concluded that the Act 'has only to a limited degree achieved the goals intended by the legislator': few employment contracts had been signed, 'hardly any measurable, positive impact has been observed in practice' on working conditions, and there were 'no viable indications that the Prostitution Act has reduced crime.' The same report found the Act 'has not made it more difficult to prosecute trafficking in human beings', and called for a broader approach using licensing, trade and police law.",
           side: "against" as const,
           weight: {
             sourceReliability: 5,
@@ -149,10 +149,10 @@ export const sexWorkDecriminalizationData = {
             directness: 5,
           },
           source:
-            "Germany Prostitution Act 2002, overview and criticism (Wikipedia, with cited German government and CDU statements); contemporaneous reporting (France 24, 2024)",
-          sourceUrl: "https://en.wikipedia.org/wiki/Prostitution_Act",
+            "German Federal Ministry for Family Affairs, Senior Citizens, Women and Youth, 'Report by the Federal Government on the Impact of the Act Regulating the Legal Situation of Prostitutes (Prostitution Act)' (July 2007), section C, Conclusions",
+          sourceUrl: "https://www.bmbfsfj.bund.de/bmbfsfj/meta/en/publications-en/report-by-the-federal-government-on-the-impact-of-the-act-regulating-the-legal-situation-of-prostitutes--95692",
           reasoning:
-            "Illustrates that liberalizing the law alone does not guarantee better outcomes. Weights are low: this is a regulated legalization regime (not full decriminalization), the strongest claims (e.g. trafficking magnitudes) rest on contested advocacy estimates, and the source is a secondary encyclopedia summary rather than a primary evaluation, so directness and replicability are weak.",
+            "Illustrates, on the government's own evidence, that liberalizing the law alone does not guarantee better outcomes. Directness and replicability are low: this is a regulated legalization regime (not full decriminalization), the evaluation came only five years after the law, and it also found that the harms critics feared for crime-fighting had not appeared.",
         },
       ],
     },
@@ -244,7 +244,7 @@ export const sexWorkDecriminalizationData = {
             directness: 5,
           },
           source:
-            "Scope/external-validity limitation noted within Cunningham & Shah (Review of Economic Studies, 2018) and subsequent commentary on indoor-only coverage",
+            "Scope limit of Cunningham & Shah's design: the 2003 ruling decriminalized indoor prostitution only, and outcomes are measured for 2004-2009 (NBER Working Paper 20281, July 2014; published in Review of Economic Studies, 2018)",
           sourceUrl:
             "https://www.nber.org/papers/w20281",
           reasoning:

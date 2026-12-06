@@ -81,9 +81,9 @@ export const eaccVsTechRegulationData = {
         },
         {
           id: "nuclear-regulatory-capture",
-          title: "US Nuclear Construction Timelines Expanded from ~7 to 15+ Years Due to Regulatory Burden",
+          title: "Vogtle Took 15 Years and Over Twice Its Budget; France's 900 MWe Reactors All Started Up Within a Decade of a 1974 Decision",
           description:
-            "US nuclear power plant construction timelines expanded from roughly 7 years for plants licensed in the late 1960s to over 15 years for recent projects, largely due to NRC regulatory requirements that escalated after Three Mile Island. The Vogtle Units 3 and 4 project in Georgia took about 15 years and cost roughly $36.8 billion, more than double the original $14 billion estimate. Meanwhile, France connected 52 reactors to its grid between 1975 and 1990 under a streamlined, standardized regulatory model, and South Korea has built reactors on comparatively short timelines. The US went from 100+ planned reactors in the 1970s to near-zero new construction for three decades, despite nuclear being the safest energy source per TWh generated.",
+            "Construction at Georgia's Vogtle Units 3 and 4 began in 2009. Originally expected to cost $14 billion and enter commercial operation in 2016 and 2017, the units did so in 2023 and April 2024, and Georgia Power puts the total cost at more than $30 billion (EIA). EIA's account says the project 'ran into significant construction delays and cost overruns'; proponents of lighter regulation attribute much of that to licensing and regulatory requirements. By 1990 the US had commissioned over 100 commercial power reactors, and the two reactors begun at the Summer plant alongside Vogtle were cancelled (World Nuclear Association). France, by contrast, decided in 1974 to expand nuclear capacity rapidly using Westinghouse technology, and all of its 900 MWe reactors started up in the late 1970s to early 1980s. Our World in Data ranks nuclear among the safest sources per unit of electricity, comparable to wind and solar, with 99.8% fewer deaths than coal.",
           side: "for" as const,
           weight: {
             sourceReliability: 8,
@@ -91,10 +91,10 @@ export const eaccVsTechRegulationData = {
             replicability: 9,
             directness: 8,
           },
-          source: "US Energy Information Administration; World Nuclear Association; Our World in Data",
-          sourceUrl: "https://world-nuclear.org/information-library/country-profiles/countries-t-z/usa-nuclear-power",
+          source: "U.S. Energy Information Administration, 'Plant Vogtle Unit 4 begins commercial operation' (May 1, 2024); World Nuclear Association country profiles (USA, France); Our World in Data, 'What are the safest and cleanest sources of energy?'",
+          sourceUrl: "https://www.eia.gov/todayinenergy/detail.php?id=61963",
           reasoning:
-            "Nuclear construction data is publicly available and internationally comparable. The contrast between US and French/Korean timelines directly demonstrates how regulatory approaches affect deployment speed. However, post-Chernobyl and post-Fukushima regulatory caution arguably prevented incidents, making the counterfactual hard to assess.",
+            "Nuclear construction data is publicly available and internationally comparable. The contrast between Vogtle and the French build-out shows how differently the same technology has been deployed, though the sources document the delays and overruns rather than how much of them regulation caused. Post-Chernobyl and post-Fukushima regulatory caution arguably prevented incidents, making the counterfactual hard to assess.",
         },
         {
           id: "ai-safety-report-2024",
@@ -117,7 +117,7 @@ export const eaccVsTechRegulationData = {
           id: "moores-law-unregulated-progress",
           title: "Moore's Law: 50 Years of Exponential Progress in a Largely Unregulated Domain",
           description:
-            "From 1965 to 2015, semiconductor transistor density doubled approximately every two years, Moore's Law, in a largely unregulated market environment. This unregulated innovation cycle produced the personal computer revolution, the internet, smartphones, and an estimated $15+ trillion in cumulative global GDP growth. The semiconductor industry self-organized safety standards through SEMI (Semiconductor Equipment and Materials International) and competitive pressure drove quality improvements. No government mandate was required to produce the most transformative technology wave in human history.",
+            "Gordon Moore's 1965 observation, revised in 1975, that the number of transistors on an integrated circuit doubles about every two years has guided the semiconductor industry for close to 60 years (Intel). That run of exponential improvement underlies the personal computer, the internet and smartphones, and it took place in a largely unregulated market: no agency approved each chip generation before it shipped. E/acc proponents read it as proof that no government mandate was required to produce the most transformative technology wave of the era.",
           side: "for" as const,
           weight: {
             sourceReliability: 9,
@@ -125,8 +125,8 @@ export const eaccVsTechRegulationData = {
             replicability: 9,
             directness: 6,
           },
-          source: "Intel; SEMI; National Bureau of Economic Research",
-          sourceUrl: "https://www.nber.org/papers/w21524",
+          source: "Intel, 'Moore's Law' (newsroom resource)",
+          sourceUrl: "https://www.intel.com/content/www/us/en/newsroom/resources/moores-law.html",
           reasoning:
             "Moore's Law is an empirically documented phenomenon with clear measurement. The semiconductor industry's success without heavy regulation is a strong data point for e/acc arguments. However, directness is lower because semiconductor manufacturing posed limited catastrophic risks compared to AI, biotech, or nuclear, the argument may not generalize to technologies with asymmetric downside potential.",
         },
@@ -134,7 +134,7 @@ export const eaccVsTechRegulationData = {
           id: "leaded-gasoline-decades-harm",
           title: "Leaded Gasoline: 73 Years of Preventable Harm Before Regulatory Phase-Out",
           description:
-            "Tetraethyl lead was added to gasoline starting in 1923 despite warnings from public health scientists. It was not phased out in the US until 1996, 73 years later. During this period, lead exposure from gasoline is estimated to have reduced the IQ of virtually every American born between 1930 and 1980, with a 2022 study in PNAS estimating 824 million IQ points lost in the US alone. The lead industry funded decades of disinformation to delay regulation. Market forces did not self-correct; only EPA regulation under the Clean Air Act finally removed lead from gasoline.",
+            "Leaded gasoline was first sold in 1923 despite warnings from public health scientists. The Clean Air Act ban on leaded fuel for on-road vehicles took effect on January 1, 1996, 73 years later; EPA had issued its first reduction standards in 1973. A 2022 study in PNAS estimates that over 170 million Americans alive in 2015, about half the population, were exposed to high lead levels in early childhood, and that lead cost the country 824 million IQ points in total, an average of 2.6 points per person, a loss borne disproportionately by those born between 1951 and 1980. The lead industry funded decades of disinformation to delay regulation. Market forces did not self-correct; only EPA regulation under the Clean Air Act finally removed lead from gasoline.",
           side: "against" as const,
           weight: {
             sourceReliability: 9,
@@ -142,7 +142,7 @@ export const eaccVsTechRegulationData = {
             replicability: 8,
             directness: 7,
           },
-          source: "Proceedings of the National Academy of Sciences; Environmental Protection Agency",
+          source: "McFarland, Hauer & Reuben, 'Half of US population exposed to adverse lead levels in early childhood,' PNAS 119 (2022); EPA, 'EPA Takes Final Step in Phaseout of Leaded Gasoline' (Jan 29, 1996)",
           sourceUrl: "https://www.pnas.org/doi/10.1073/pnas.2118631119",
           reasoning:
             "PNAS is a top-tier peer-reviewed journal and the leaded gasoline case is extensively documented. It is one of the strongest historical examples of market failure in safety, directly contradicting the claim that markets self-correct. Directness is slightly lower because chemical pollutants differ from digital technologies, but the principle of industry-funded delay of safety measures generalizes.",
@@ -162,7 +162,7 @@ export const eaccVsTechRegulationData = {
       skeptic_premise:
         "Markets systematically fail to account for negative externalities when the costs are diffuse, delayed, or borne by non-consumers. Social media platforms optimized engagement algorithms knowing they amplified misinformation and harmed adolescent mental health, internal Facebook research leaked by whistleblower Frances Haugen in 2021 showed the company knew Instagram was 'toxic for teen girls' and chose profit over safety. The fossil fuel industry knew about climate change since the 1970s but funded denial for decades. Tech companies designed addictive interfaces using variable-ratio reinforcement schedules, the same mechanism as slot machines, with no market corrective mechanism because the users are the product, not the customer. Without regulation, companies externalize harm onto society while capturing profits, especially when harms are statistical (population-level mental health decline) rather than individually attributable.",
       proponent_rebuttal:
-        "Markets correct faster than bureaucracies because they operate on commercial timelines, not political ones. Automobile safety improved dramatically through market competition: deaths per 100 million vehicle-miles fell from 24.09 in 1921 to 1.10 in 2019, with safety innovations like seatbelts, airbags, and crumple zones driven largely by manufacturer competition and liability pressure, not just government mandates. When Boeing's 737 MAX crashes occurred, the market response was immediate: the stock dropped 20%, orders were cancelled, and the company faced billions in liability. Contrast this with the FAA, which took months to ground the plane. Tech industry self-regulation has produced meaningful standards: the Partnership on AI, the Frontier Model Forum, and voluntary commitments on AI safety testing demonstrate that competitive pressure creates safety incentives. The EU's GDPR, often held up as a regulatory success, has been criticized for empowering large incumbents who can afford compliance costs while crushing startups, exactly the innovation-killing effect e/acc warns about.",
+        "Markets correct faster than bureaucracies because they operate on commercial timelines, not political ones. Automobile safety improved dramatically through market competition: deaths per 100 million vehicle-miles fell from 24.08 in 1921 to 1.11 in 2019, with safety innovations like seatbelts, airbags, and crumple zones driven largely by manufacturer competition and liability pressure, not just government mandates. When Boeing's 737 MAX crashes occurred, the market response was immediate: the stock dropped 20%, orders were cancelled, and the company faced billions in liability. Contrast this with the FAA, which took months to ground the plane. Tech industry self-regulation has produced meaningful standards: the Partnership on AI, the Frontier Model Forum, and voluntary commitments on AI safety testing demonstrate that competitive pressure creates safety incentives. The EU's GDPR, often held up as a regulatory success, has been criticized for empowering large incumbents who can afford compliance costs while crushing startups, exactly the innovation-killing effect e/acc warns about.",
       crux: {
         id: "market-welfare-alignment",
         title: "The Market-Welfare Alignment Test",
@@ -183,9 +183,9 @@ export const eaccVsTechRegulationData = {
           supporter_flip:
             "If a study of 20 technology harms found market-driven corrections (lawsuits, reputational damage, consumer exit) arriving later than regulatory ones or not at all, especially where harms are diffuse and users are the product, the case that markets self-correct would weaken.",
           skeptic_flip:
-            "If a study of technology harms traced most of the fall in U.S. traffic deaths, from 24.09 to 1.10 per 100 million vehicle-miles between 1921 and 2019, to competition and liability, and found markets punishing failures like the 737 MAX faster than regulators, 'systemic market failure' would be hard to hold.",
+            "If a study of technology harms traced most of the fall in U.S. traffic deaths, from 24.08 to 1.11 per 100 million vehicle-miles between 1921 and 2019, to competition and liability, and found markets punishing failures like the 737 MAX faster than regulators, 'systemic market failure' would be hard to hold.",
           common_ground:
-            "Both sides agree auto safety improved through a mix of government standards and manufacturer competition: deaths per 100 million vehicle-miles fell from 24.09 in 1921 to 1.10 in 2019.",
+            "Both sides agree auto safety improved through a mix of government standards and manufacturer competition: deaths per 100 million vehicle-miles fell from 24.08 in 1921 to 1.11 in 2019.",
           live_disagreement:
             "Whether markets correct technology harms quickly enough through lawsuits, reputation and consumer choice, or systematically fail when harms are diffuse, delayed or borne by users who are the product rather than the customer.",
         },
@@ -193,9 +193,9 @@ export const eaccVsTechRegulationData = {
       evidence: [
         {
           id: "facebook-internal-research-harm",
-          title: "Facebook Internal Research: Instagram 'Toxic for Teen Girls,' Company Chose Profit",
+          title: "Facebook's Own Research: 'We Make Body Image Issues Worse for One in Three Teen Girls'",
           description:
-            "In 2021, Facebook whistleblower Frances Haugen leaked internal company research showing that Facebook knew Instagram worsened body image issues for 1 in 3 teen girls, that its 2017 algorithm change weighted 'angry' emoji reactions 5x more heavily than a 'like' (and internal data scientists later found angry-reacted posts were disproportionately misinformation and low-quality content), and that its algorithms promoted divisive content because it drove engagement. Despite this knowledge, the company did not implement available mitigations because they would reduce engagement metrics. The leaked documents, published as the Facebook Files by the Wall Street Journal, showed executives explicitly weighing user harm against profit impact.",
+            "Internal Facebook research disclosed in 2021 by whistleblower Frances Haugen, and published by the Wall Street Journal as the Facebook Files, included a 2019 slide stating 'We make body image issues worse for one in three teen girls,' summarizing research on teen girls who already experienced those issues. In written Senate testimony dated October 4, 2021, Haugen said the company's leadership 'knows ways to make Facebook and Instagram safer and won't make the necessary changes because they have put their immense profits before people.' Facebook disputed the Journal's reading: it said that on 11 of 12 well-being issues, teenage girls who struggled with them reported that Instagram made things better rather than worse, with body image the one exception.",
           side: "against" as const,
           weight: {
             sourceReliability: 9,
@@ -203,16 +203,16 @@ export const eaccVsTechRegulationData = {
             replicability: 7,
             directness: 9,
           },
-          source: "Wall Street Journal (Facebook Files); US Senate Commerce Committee testimony",
-          sourceUrl: "https://www.wsj.com/articles/the-facebook-files-11631713039",
+          source: "Facebook newsroom, 'What Our Research Really Says About Teen Well-Being and Instagram' (Sept 2021), quoting the Wall Street Journal's Facebook Files; Frances Haugen, written testimony to the US Senate Commerce Subcommittee on Consumer Protection (Oct 4, 2021)",
+          sourceUrl: "https://about.fb.com/news/2021/09/research-teen-well-being-and-instagram/",
           reasoning:
-            "The Facebook Files are primary source internal documents with maximum credibility; the company's own research confirmed the harms. Independence is high because the documents were not produced for advocacy purposes. This is a textbook case of market failure: the company identified the harm, had the ability to mitigate it, and chose not to because mitigation would reduce revenue.",
+            "The slide is the company's own research, and Facebook's response confirms its wording while disputing what it shows, so the quote is not in question; its interpretation is. Haugen's claim that the company chose profit over fixes is sworn testimony from a former employee, not a finding. This remains a strong case for market failure: the company documented a harm and, by a former insider's account, left available mitigations unused.",
         },
         {
           id: "auto-safety-market-improvements",
-          title: "Auto Safety Deaths Fell 95% Per Mile Driven Through Market Competition and Liability",
+          title: "US Traffic Deaths Per Mile Driven Fell 95% From 1921 to 2019",
           description:
-            "US traffic deaths per 100 million vehicle-miles traveled fell from 24.09 in 1921 to 1.10 in 2019, a 95% reduction. While government regulation (NHTSA standards from 1966, mandatory seatbelt laws) played a role, many critical safety innovations were market-driven: Volvo invented the three-point seatbelt in 1959 and made the patent free; Mercedes developed the crumple zone in 1952; multiple manufacturers competed on airbag technology before federal mandates. Product liability lawsuits also drove safety improvements: the Ford Pinto case in 1978 demonstrated that market accountability mechanisms punish safety failures.",
+            "US traffic deaths per 100 million vehicle-miles traveled fell from 24.08 in 1921 to 1.11 in 2019, a 95% reduction (Federal Highway Administration, Table FI-200). While government regulation (NHTSA standards from 1966, mandatory seatbelt laws) played a role, many critical safety innovations were market-driven: Volvo invented the three-point seatbelt in 1959 and made the patent free; Mercedes developed the crumple zone in 1952; multiple manufacturers competed on airbag technology before federal mandates. Product liability lawsuits also drove safety improvements: the Ford Pinto case in 1978 demonstrated that market accountability mechanisms punish safety failures.",
           side: "for" as const,
           weight: {
             sourceReliability: 9,
@@ -220,16 +220,16 @@ export const eaccVsTechRegulationData = {
             replicability: 9,
             directness: 7,
           },
-          source: "National Highway Traffic Safety Administration; Insurance Institute for Highway Safety",
-          sourceUrl: "https://www.iihs.org/topics/fatality-statistics/detail/yearly-snapshot",
+          source: "Federal Highway Administration, Highway Statistics 2023, Table FI-200; Insurance Institute for Highway Safety, fatality statistics yearly snapshot",
+          sourceUrl: "https://www.fhwa.dot.gov/policyinformation/statistics/2023/fi200.cfm",
           reasoning:
-            "NHTSA and IIHS data is highly reliable and publicly available. The auto safety case genuinely demonstrates market-driven safety improvement, though the interplay between regulation and market forces makes it hard to isolate the market effect. Directness is moderate because automobiles are a mature industry with clear liability attribution, unlike AI or social media where harms are diffuse and causation is harder to prove.",
+            "FHWA and IIHS data is highly reliable and publicly available. The auto safety case shows a large, sustained safety improvement, though the interplay between regulation and market forces makes it hard to isolate the market effect, and the fatality series itself does not say which caused the decline. Directness is moderate because automobiles are a mature industry with clear liability attribution, unlike AI or social media where harms are diffuse and causation is harder to prove.",
         },
         {
           id: "social-media-mental-health-data",
           title: "Teen Persistent Sadness Rose 50% Between 2011-2021, Correlating with Smartphone Adoption",
           description:
-            "CDC Youth Risk Behavior Survey data shows that the percentage of US high school students reporting persistent feelings of sadness or hopelessness rose from 28% in 2011 to 42% in 2021, a 50% increase. Teen girls were disproportionately affected, with rates rising from 36% to 57%. Jonathan Haidt's research compilation shows this trend correlates strongly with smartphone adoption and social media use. A 2023 American Psychological Association advisory declared social media a significant risk to adolescent mental health. No market mechanism corrected this harm over a full decade; platforms continued optimizing for engagement.",
+            "CDC Youth Risk Behavior Survey data shows that the percentage of US high school students reporting persistent feelings of sadness or hopelessness rose from 28% in 2011 to 42% in 2021, a 50% increase. Teen girls were disproportionately affected, with rates rising from 36% to 57%. Jonathan Haidt's research compilation shows this trend correlates strongly with smartphone adoption and social media use. The American Psychological Association's May 2023 health advisory was more cautious about the cause, stating that 'using social media is not inherently beneficial or harmful to young people.' No market mechanism corrected this harm over a full decade; platforms continued optimizing for engagement.",
           side: "against" as const,
           weight: {
             sourceReliability: 8,
@@ -237,16 +237,16 @@ export const eaccVsTechRegulationData = {
             replicability: 8,
             directness: 8,
           },
-          source: "CDC Youth Risk Behavior Survey; American Psychological Association",
-          sourceUrl: "https://www.cdc.gov/healthyyouth/data/yrbs/index.htm",
+          source: "CDC, Youth Risk Behavior Survey Data Summary & Trends Report: 2011-2021; American Psychological Association, Health Advisory on Social Media Use in Adolescence (May 2023)",
+          sourceUrl: "https://www.cdc.gov/yrbs/dstr/pdf/YRBS_Data-Summary-Trends_Report2023_508.pdf",
           reasoning:
             "The CDC YRBS is a large-scale, nationally representative survey conducted biennially with strong methodology. The correlation with smartphone/social media adoption is robust, though causation remains debated (some researchers argue the rise reflects increased willingness to report mental health struggles). The key point for the regulation debate is that a decade of documented harm produced no market self-correction.",
         },
         {
           id: "gdpr-startup-impact",
-          title: "GDPR Cut EU Tech Venture Deals ~22% and Removed a Third of Available Apps",
+          title: "GDPR Cut EU Tech Venture Deals ~18% and Removed a Third of Available Apps",
           description:
-            "Two NBER studies document GDPR's disproportionate burden on smaller players. Jia, Jin & Wagman (NBER w25248, Marketing Science 2021) found that after GDPR's 2018 rollout, EU tech ventures saw roughly a 22% decline in the number of venture deals from foreign investors and about a 42% reduction in per-deal amounts relative to US counterparts, concentrated among newer and data-related startups. Separately, Janßen, Kesler, Kummer & Waldfogel (NBER w30028) found GDPR induced the exit of about one-third of available apps on the Google Play Store, with entry of new apps falling by half in the quarters after implementation. Large firms like Google and Facebook could absorb compliance costs that small competitors could not, raising barriers to entry, the opposite of GDPR's intended competitive effect.",
+            "Two NBER studies document GDPR's disproportionate burden on smaller players. Jia, Jin & Wagman (NBER w25248, Marketing Science 2021) found that after GDPR's 2018 rollout, EU tech ventures saw a 17.6% reduction in the number of weekly venture deals and a 39.6% decrease in the amount raised in an average deal relative to US counterparts, with the effects most pervasive for ventures up to three years old. Separately, Janßen, Kesler, Kummer & Waldfogel (NBER w30028) found GDPR induced the exit of about one-third of available apps on the Google Play Store, with entry of new apps falling by half in the quarters after implementation. Large firms like Google and Facebook could absorb compliance costs that small competitors could not, raising barriers to entry, the opposite of GDPR's intended competitive effect.",
           side: "for" as const,
           weight: {
             sourceReliability: 7,
@@ -258,7 +258,7 @@ export const eaccVsTechRegulationData = {
             "Jia, Jin & Wagman (NBER w25248 / Marketing Science 2021); Janßen, Kesler, Kummer & Waldfogel (NBER w30028)",
           sourceUrl: "https://www.nber.org/papers/w25248",
           reasoning:
-            "Both NBER sources are credible peer-reviewed/working-paper studies, but the figures must be attributed precisely: the venture-investment decline (~22% fewer deals, ~42% smaller per-deal amounts) comes from Jia-Jin-Wagman, while the one-third app-exit figure comes from the separate Janßen et al. Play Store study. The earlier widely-circulated '26% VC reduction' headline was an imprecise blend of these and has been challenged as overstating the GDPR-specific effect (confounders like Brexit uncertainty also affected EU investment). This evidence supports the e/acc argument that regulation entrenches incumbents, though GDPR has also been credited with reducing data breaches and giving consumers meaningful privacy controls.",
+            "Both NBER sources are credible peer-reviewed/working-paper studies, but the figures must be attributed precisely: the venture-investment decline (17.6% fewer weekly deals, 39.6% smaller average deals, per the working paper) comes from Jia-Jin-Wagman, while the one-third app-exit figure comes from the separate Janßen et al. Play Store study. The earlier widely-circulated '26% VC reduction' headline was an imprecise blend of these and has been challenged as overstating the GDPR-specific effect (confounders like Brexit uncertainty also affected EU investment). This evidence supports the e/acc argument that regulation entrenches incumbents, though GDPR has also been credited with reducing data breaches and giving consumers meaningful privacy controls.",
         },
       ],
     },
@@ -342,7 +342,7 @@ export const eaccVsTechRegulationData = {
           id: "crispr-governance-debates",
           title: "CRISPR Governance: Scientific Self-Regulation vs. Democratic Oversight",
           description:
-            "The CRISPR gene-editing revolution has been governed primarily by scientific self-regulation rather than comprehensive legislation. After He Jiankui's rogue editing of human embryos in 2018, the response came from the scientific community (condemnation, moratorium calls from the National Academies) rather than new laws. The UK's Human Fertilisation and Embryology Authority has approved limited embryo research, while the US relies on an NIH funding ban rather than a statutory prohibition. Countries with lighter regulatory frameworks (UK, Sweden, Japan) have produced more CRISPR research output than heavily regulated jurisdictions. However, the absence of binding international governance means there is no mechanism to prevent future rogue experiments.",
+            "Norms for human genome editing have been set largely by scientific academies rather than legislatures. The U.S. National Academies' 2017 consensus report 'Human Genome Editing: Science, Ethics, and Governance' and international summits in 2015 and 2018 laid out when clinical uses could proceed. When He Jiankui's claim to have produced gene-edited twins surfaced at the 2018 summit, its organizing committee called the claim 'deeply disturbing' and said 'the procedure was irresponsible and failed to conform with international norms'; it did not call for a ban, saying instead that 'it is time to define a rigorous, responsible translational pathway toward such trials.' The limits of self-regulation showed in what followed: the experiment had already happened, and the sanction came from the state, when a Chinese court sentenced He to three years in prison for 'illegal medical practice.'",
           side: "for" as const,
           weight: {
             sourceReliability: 7,
@@ -350,16 +350,16 @@ export const eaccVsTechRegulationData = {
             replicability: 6,
             directness: 7,
           },
-          source: "National Academies of Sciences, Engineering, and Medicine: Human Genome Editing: Science, Ethics, and Governance (2017); Nature Reviews Genetics; WHO Expert Advisory Committee",
-          sourceUrl: "https://www.nationalacademies.org/publications/24623",
+          source: "National Academies of Sciences, Engineering, and Medicine: Human Genome Editing: Science, Ethics, and Governance (2017); Statement by the Organizing Committee of the Second International Summit on Human Genome Editing (Nov 2018); Nature news, 'What CRISPR-baby prison sentences mean for research' (Jan 3, 2020)",
+          sourceUrl: "https://www.nationalacademies.org/news/statement-by-the-organizing-committee-of-the-second-international-summit-on-human-genome-editing",
           reasoning:
-            "The National Academies and Nature Reviews Genetics are authoritative sources. The CRISPR case provides evidence that scientific self-regulation can work for a powerful technology, though the He Jiankui incident also demonstrated its limits. Replicability is lower because each technology domain has unique governance dynamics.",
+            "The National Academies report and summit statement are primary sources. The CRISPR case provides evidence that scientific self-regulation can set norms for a powerful technology and respond within days, though the He Jiankui incident also demonstrated its limits: the norm was broken, and a court, not the academies, imposed the penalty. Replicability is lower because each technology domain has unique governance dynamics.",
         },
         {
           id: "open-source-movement-outcomes",
-          title: "Open Source: Community Governance Produced More Reliable Software Than Proprietary Models",
+          title: "Open Source: Community-Governed Code Matched or Beat Proprietary Code on Defect Density",
           description:
-            "The open-source software movement demonstrates that transparent, community-governed development can outperform proprietary alternatives in reliability and security. Linux powers 96% of the world's top 1 million web servers, 100% of the world's top 500 supercomputers, and the majority of cloud infrastructure. The 2024 Coverity Scan Report found that open-source code quality matches or exceeds proprietary code in defect density. Apache, Mozilla, and the Linux Foundation have governed massive software ecosystems without government regulation through community norms, code review processes, and meritocratic governance. This model influenced AI development: Meta's open-source Llama models, Stability AI's open models, and the Hugging Face ecosystem represent a self-governing alternative to both corporate secrecy and government regulation.",
+            "The open-source software movement demonstrates that transparent, community-governed development can outperform proprietary alternatives in reliability and security. Linux powers 96% of the world's top 1 million web servers, 100% of the world's top 500 supercomputers, and the majority of cloud infrastructure. Coverity's 2013 Scan Open Source Report (released April 2014), covering 750 million lines of code, found an average defect density of 0.59 per 1,000 lines for open-source C/C++ projects using its service, against 0.72 for proprietary C/C++ code. Apache, Mozilla, and the Linux Foundation have governed massive software ecosystems without government regulation through community norms, code review processes, and meritocratic governance. This model influenced AI development: Meta's open-source Llama models, Stability AI's open models, and the Hugging Face ecosystem represent a self-governing alternative to both corporate secrecy and government regulation.",
           side: "for" as const,
           weight: {
             sourceReliability: 8,
@@ -367,8 +367,8 @@ export const eaccVsTechRegulationData = {
             replicability: 8,
             directness: 6,
           },
-          source: "Linux Foundation; Coverity/Synopsys Open Source Report; W3Techs",
-          sourceUrl: "https://www.linuxfoundation.org/research",
+          source: "Coverity (Synopsys), 'Coverity Scan Report Finds Open Source Software Quality Outpaces Proprietary Code for the First Time' (Apr 15, 2014); Linux Foundation; W3Techs",
+          sourceUrl: "https://news.synopsys.com/2014-04-15-Coverity-Scan-Report-Finds-Open-Source-Software-Quality-Outpaces-Proprietary-Code-for-the-First-Time",
           reasoning:
             "The success of open source is empirically well-documented and represents a genuine third model of governance that is neither purely market-driven nor government-regulated. However, directness is lower because software code review is different from governing AI safety, biotech risks, or environmental externalities. Open-source governance works best when the 'product' can be inspected; it may not generalize to opaque or dual-use technologies.",
         },

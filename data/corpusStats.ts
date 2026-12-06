@@ -12,7 +12,7 @@ export interface EvidenceCitationStats {
 }
 
 export const evidenceCitationStats: EvidenceCitationStats = Object.freeze({
-  withUrl: 2002,
-  total: 2016,
+  withUrl: 2007,
+  total: 2017,
   reviewedAt: CONTENT_LAST_UPDATED,
 });
