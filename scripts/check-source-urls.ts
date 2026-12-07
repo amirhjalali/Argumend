@@ -1,7 +1,7 @@
 /**
  * Source-URL health check (Citation Moat maintenance).
  *
- * Fetches every evidence `sourceUrl` and categorizes the response so dead
+ * Fetches every evidence citation URL and categorizes the response so dead
  * citations can be found and repaired:
  *   - DEAD   : 404 / 410 / DNS failure / connection refused  → must fix
  *   - MALFORMED: invalid or placeholder source URL            → must fix
@@ -43,10 +43,11 @@ function collectLegacyTopicSourceItems(): Item[] {
   for (const t of topics) {
     for (const p of t.pillars) {
       for (const e of p.evidence ?? []) {
-        const url = (e as { sourceUrl?: string }).sourceUrl;
-        const id = (e as { id?: string }).id ?? "?";
-        if (typeof url === "string") {
-          legacyItems.push({ topic: t.id, evidenceId: id, url });
+        if (e.sourceUrl) {
+          legacyItems.push({ topic: t.id, evidenceId: e.id, url: e.sourceUrl });
+        }
+        for (const { url } of e.additionalSources ?? []) {
+          legacyItems.push({ topic: t.id, evidenceId: e.id, url });
         }
       }
     }

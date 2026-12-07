@@ -19,6 +19,7 @@ import { calculateEvidenceScore } from "@/lib/evidenceMetrics";
 import { mapDisplayTitle, sideWords, type SideWords } from "@/lib/mapNaming";
 import { namesIn, sentenceCaseTitle, type MapNames } from "./sentenceCase";
 import { stems } from "./settleContract";
+import { uncheckedSourceMapIds } from "./uncheckedSources";
 import { DISTINCT_FROM_AGREED_FACT, DISTINCT_SUMMARY_FROM_AGREED_FACT } from "./agreedFacts.distinct";
 import {
   STANDING_CONDITION_LEAD,
@@ -35,6 +36,7 @@ export interface LegacyEvidenceItem {
   description: string;
   source?: string;
   sourceUrl?: string;
+  additionalSources?: Evidence["additionalSources"];
   /**
    * The card states a fact both sides already agree on (one of the map's
    * `common_ground` lines). It stays in the evidence list, but it is never
@@ -130,6 +132,7 @@ export function countSources(topic: Topic): number {
   for (const ev of [...topic.pillars.flatMap((p) => p.evidence ?? []), ...(topic.evidence ?? [])]) {
     const key = ev.sourceUrl ?? ev.source;
     if (key) seen.add(key.toLowerCase());
+    for (const { url } of ev.additionalSources ?? []) seen.add(url.toLowerCase());
   }
   return seen.size;
 }
@@ -352,6 +355,7 @@ function evidenceItems(
     description: e.description,
     source: e.source,
     sourceUrl: e.sourceUrl,
+    additionalSources: e.additionalSources,
     ...(agreed.has(e) ? { restatesAgreement: true } : {}),
   }));
 }
@@ -545,7 +549,8 @@ export function legacyTopicPage(topic: Topic, related: RelatedMap[] = []): Legac
     // A question headline already states the claim; repeating it as "The
     // claim: …" underneath reads as an echo. Label-titled maps keep it.
     subtitle: topic.question?.trim() ? undefined : { lead: "The claim", text: topic.meta_claim },
-    reviewedOn: topic.last_updated,
+    // An edit date does not establish a source review for these maps.
+    reviewedOn: uncheckedSourceMapIds.has(topic.id) ? undefined : topic.last_updated,
     sourceCount: countSources(topic),
     hook: topic.keystone_fact
       ? {

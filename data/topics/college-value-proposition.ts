@@ -347,7 +347,7 @@ export const collegeValuePropositionData = {
           id: "no-degree-hiring",
           title: "Burning Glass and Harvard: Employers Dropped Degree Requirements, but Non-Degree Hiring Rose Only About 3.5 Points",
           description:
-            "The Burning Glass Institute and Harvard Business School found employers removed degree requirements from about 46% of middle-skill and 31% of high-skill postings between 2017 and 2019. A 2024 follow-up, 'Skills-Based Hiring: The Long Road from Pronouncements to Practice', found that after a requirement was dropped, the share of hires without a bachelor's degree rose by only about 3.5 percentage points.",
+            "The Burning Glass Institute and Harvard Business School found that 46% of middle-skill and 31% of high-skill occupations saw a material drop in degree requirements between 2017 and 2019 (a fall of more than 5% in the share of postings asking for a bachelor's degree). A 2024 follow-up, 'Skills-Based Hiring: The Long Road from Pronouncements to Practice', found that after a requirement was dropped, the share of hires without a bachelor's degree rose by only about 3.5 percentage points.",
           side: "for" as const,
           weight: {
             sourceReliability: 7,
@@ -355,8 +355,14 @@ export const collegeValuePropositionData = {
             replicability: 6,
             directness: 5,
           },
-          source: "Burning Glass Institute and Harvard Business School, 'The Emerging Degree Reset' (2022) and 'Skills-Based Hiring' (February 2024)",
+          source: "Burning Glass Institute and Harvard Business School, 'The Emerging Degree Reset' (2022)",
           sourceUrl: "https://www.burningglassinstitute.org/research/the-emerging-degree-reset",
+          additionalSources: [
+            {
+              title: "Burning Glass Institute and Harvard Business School, Skills-Based Hiring (2024)",
+              url: "https://www.burningglassinstitute.org/research/skills-based-hiring-the-long-road-from-pronouncements-to-practice",
+            },
+          ],
           reasoning:
             "Shows employers still prefer graduates in practice, whatever their job ads say. Hiring could shift over a longer period than the study covers.",
         },

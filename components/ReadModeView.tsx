@@ -189,6 +189,19 @@ function LegacyEvidenceRow({ item }: { item: LegacyEvidenceItem }) {
           )}
         </span>
       )}
+      {item.additionalSources?.map(({ title, url }) => (
+        <span key={url} className="block text-xs text-muted dark:text-stone-400">
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open source from ${title} (opens in a new tab)`}
+            className={SOURCE_LINK}
+          >
+            {title} ↗
+          </a>
+        </span>
+      ))}
     </li>
   );
 }

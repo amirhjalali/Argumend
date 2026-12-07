@@ -199,9 +199,9 @@ export const housingAffordabilityCrisisData = {
         {
           id: "mast-moving-chains",
           title:
-            "Mast: every 100 new market-rate units open the equivalent of 70 in below-median-income neighborhoods and 40 in the poorest",
+            "Mast: 100 new market-rate units lead 45 to 70 people to move out of below-median-income neighborhoods",
           description:
-            "Tracking 52,000 residents of new market-rate buildings in 12 large US cities back to their previous homes and through the chain of moves that followed, Evan Mast finds each 100 new market-rate units open the equivalent of 70 units in neighborhoods below the area's median income and 40 in the poorest. The chain can break when families expand into second homes or landlords leave units empty rather than cut rents, and lower costs reach the lowest-income neighborhoods within two to five years.",
+            "Evan Mast used address histories to trace chains of moves from new market-rate buildings in 12 large US cities. His 2019 working paper estimates that for every 100 new market-rate units, 45 to 70 people move out of below-median-income neighborhoods and 17 to 39 move out of neighborhoods in the bottom income quintile, with almost all of the effect occurring within five years.",
           side: "for" as const,
           weight: {
             sourceReliability: 8,
@@ -210,11 +210,11 @@ export const housingAffordabilityCrisisData = {
             directness: 7,
           },
           source:
-            "Mast, 'The Effect of New Market-Rate Housing Construction on the Low-Income Housing Market,' Journal of Urban Economics 133 (2023), as summarized by the W.E. Upjohn Institute",
+            "Mast, 'The Effect of New Market-Rate Housing Construction on the Low-Income Housing Market,' Upjohn Institute Working Paper 19-307 (2019)",
           sourceUrl:
-            "https://www.upjohn.org/research-highlights/new-construction-makes-homes-more-affordable-even-those-who-cant-afford-new-units",
+            "https://research.upjohn.org/up_workingpapers/307/",
           reasoning:
-            "Direct evidence on the filtering mechanism. It measures vacancies opened, not rents, and the author lists the ways the chain can fail.",
+            "Direct evidence on the filtering mechanism. The estimates describe moves between neighborhoods. The study does not measure rent changes.",
         },
         {
           id: "auckland-upzoning-results",
