@@ -12,6 +12,8 @@ export interface Guide {
   readonly id: string;
   readonly title: string;
   readonly subtitle: string;
+  /** The search-result title, when it should say more than `title`. Defaults to "<title>: Guide". */
+  readonly seoTitle?: string;
   readonly description: string;
   readonly readTime: string;
   readonly sections: readonly GuideSection[];
@@ -888,7 +890,8 @@ A useful mental model: imagine you're a juror. You wouldn't convict based solely
     id: "crux-test",
     title: "The crux test",
     subtitle: "Finding what would change your mind",
-    description: "Learn to identify the single point of disagreement that, if resolved, would actually change someone's position. The most powerful technique for turning unproductive arguments into productive ones.",
+    seoTitle: "The crux test: how to find the crux of an argument",
+    description: "A crux is the question a fight turns on, and what would settle it. Run the crux test to name what would change your mind. Four steps and worked examples.",
     readTime: "11 min read",
     sections: [
       {

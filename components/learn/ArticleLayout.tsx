@@ -36,6 +36,8 @@ interface ArticleLayoutProps {
   headings?: readonly TocHeading[];
   /** Essays and guides only: never on idea, fallacy or question pages. */
   hero?: ReactNode;
+  /** A one-line definition box, set above the hero so it shows above the fold. */
+  definition?: ReactNode;
   /** The page body. Wrap prose in `.prose-custom`. */
   children: ReactNode;
   takeaways?: readonly string[];
@@ -66,6 +68,7 @@ export function ArticleLayout({
   meta,
   headings = [],
   hero,
+  definition,
   children,
   takeaways,
   nextMap,
@@ -87,6 +90,8 @@ export function ArticleLayout({
           lede={lede}
           meta={meta}
         />
+
+        {definition}
 
         {hero ? <div className="mb-10">{hero}</div> : null}
 

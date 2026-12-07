@@ -1507,9 +1507,9 @@ That kind of confidence is rare, valuable, and worth the discomfort of getting t
   // ──────────────────────────────────────────────────────────────────────────
   {
     slug: "what-is-a-crux-and-why-it-matters",
-    title: "What Is a Crux and Why It Matters",
+    title: "What Is a Crux? Definition and Examples",
     description:
-      "A crux is the question a fight turns on, and what would settle it. Learn why identifying cruxes turns unproductive arguments into genuine progress.",
+      "A crux is the question a fight turns on, and what would settle it. A plain definition, real examples, and why finding the crux helps.",
     author: "Argumend Team",
     publishedAt: "2026-01-27T09:00:00Z",
     readingTime: "8 min read",
@@ -1524,6 +1524,8 @@ This happens because most debates skip the most important step: identifying the 
 A crux is the question a fight turns on, and what would settle it. For you, it is the factual belief or value judgment that, if you changed your mind about it, would change your position on the entire issue. It is the load-bearing wall of your argument. Remove it, and the whole structure shifts.
 
 The concept has roots in rationalist communities and was popularized by organizations like CFAR (the Center for Applied Rationality). Julia Galef, in her book *The Scout Mindset*, captures the underlying principle: productive disagreement requires genuine curiosity about what would change your mind. Identifying cruxes is the operational method for putting that curiosity into practice.
+
+To find the crux of an argument you are in, step by step, use the [crux test guide](/guides/crux-test).
 
 ## Why Arguments Fail Without Cruxes
 
@@ -2291,9 +2293,9 @@ The research is clear, the methods are proven, and the tools are available. The 
   // ──────────────────────────────────────────────────────────────────────────
   {
     slug: "finding-the-crux-of-debates",
-    title: "The Crux of the Matter: Finding What Actually Matters in Any Debate",
+    title: "Finding the Crux of an Argument: A Step-by-Step Method",
     description:
-      "Most debates fail because people argue about everything except the thing that actually matters. Learn how to identify the crux: the question a fight turns on, and what would settle it.",
+      "A crux is the question a fight turns on, and what would settle it. How to find the crux of an argument, step by step, with worked examples.",
     author: "Argumend Team",
     publishedAt: "2026-03-02T09:00:00Z",
     readingTime: "9 min read",
@@ -2308,6 +2310,8 @@ This is the default mode of human disagreement, and it is almost completely unpr
 But buried within this sprawling disagreement, there is almost always a **crux**, a single factual claim, assumption, or value judgment where the two sides genuinely diverge, and where resolving that divergence would resolve (or substantially redirect) the entire debate. If Person A and Person B could identify that their real disagreement is about whether their specific city's population density is sufficient to support cost-effective rail ridership, they would have a focused, resolvable question to investigate, instead of an endless argument about rail systems in general.
 
 Finding the crux is the single most powerful skill for making any debate productive. And almost nobody does it.
+
+This post explains why debates miss the crux and how to find it. For the short version you can run on your own position, read the [crux test guide](/guides/crux-test).
 
 ## What Is a Crux?
 
