@@ -9,6 +9,8 @@ import { absoluteMediaUrl, getGeneratedMedia } from "@/data/generatedMedia";
 import { guides } from "@/data/guides";
 import { JsonLd } from "@/components/JsonLd";
 import { ArticleLayout, type RelatedItem } from "@/components/learn/ArticleLayout";
+import { CruxDefinitionBox } from "@/components/learn/CruxDefinitionBox";
+import { cruxDefinitionForPost } from "@/lib/cruxPages";
 import { slugifyHeading, type TocHeading } from "@/components/TableOfContents";
 import { ReadingProgressBar } from "./client";
 import { buildGenericOgUrl } from "@/lib/og";
@@ -218,6 +220,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
   const media = getGeneratedMedia("blog", article.slug);
   const { html: contentHtml, headings } = withHeadingAnchors(renderMarkdown(article.content));
   const published = monthYear(article.publishedAt);
+  const cruxDefinition = cruxDefinitionForPost(article.slug);
 
   // Word count for structured data
   const wordCount = article.content
@@ -279,6 +282,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
         </>
       }
       headings={headings}
+      definition={cruxDefinition ? <CruxDefinitionBox {...cruxDefinition} /> : undefined}
       hero={
         media?.hero ? (
           <div className="relative aspect-[1672/941] overflow-hidden rounded-lg border border-divider bg-subtle">

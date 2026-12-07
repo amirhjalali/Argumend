@@ -272,8 +272,8 @@ export const articleSummaries: ArticleSummary[] = [
   },
   {
     slug: "what-is-a-crux-and-why-it-matters",
-    title: "What Is a Crux and Why It Matters",
-    description: "A crux is the question a fight turns on, and what would settle it. Learn why identifying cruxes turns unproductive arguments into genuine progress.",
+    title: "What Is a Crux? Definition and Examples",
+    description: "A crux is the question a fight turns on, and what would settle it. A plain definition, real examples, and why finding the crux helps.",
     tags: [
       "crux",
       "disagreement",
@@ -401,8 +401,8 @@ export const articleSummaries: ArticleSummary[] = [
   },
   {
     slug: "finding-the-crux-of-debates",
-    title: "The Crux of the Matter: Finding What Actually Matters in Any Debate",
-    description: "Most debates fail because people argue about everything except the thing that actually matters. Learn how to identify the crux: the question a fight turns on, and what would settle it.",
+    title: "Finding the Crux of an Argument: A Step-by-Step Method",
+    description: "The crux of an argument is the question that, once settled, would change someone's mind. How to find it in any debate, step by step, with real examples.",
     tags: [
       "crux",
       "argument analysis",

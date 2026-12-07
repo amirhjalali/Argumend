@@ -10,6 +10,8 @@ import { guides, getGuideById } from "@/data/guides";
 import { absoluteMediaUrl, getGeneratedMedia } from "@/data/generatedMedia";
 import { renderInlineMarkdown } from "@/lib/markdown";
 import { getGuideTrack } from "@/lib/guideMeta";
+import { cruxDefinitionForGuide } from "@/lib/cruxPages";
+import { CruxDefinitionBox } from "@/components/learn/CruxDefinitionBox";
 import { pickNextMap } from "@/lib/learn/nextStep";
 import { leadSentences } from "@/lib/learn/summary";
 import { getGuideFallbackOgUrl } from "./_config";
@@ -46,7 +48,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     ? absoluteMediaUrl(media.hero.src)
     : getGuideFallbackOgUrl(guide.title);
   // The root layout's template adds the brand once.
-  const title = `${guide.title}: Guide`;
+  const title = guide.seoTitle ?? `${guide.title}: Guide`;
   const description = fitMetaDescription(guide.description);
 
   return {
@@ -100,6 +102,7 @@ export default async function GuidePage({ params }: PageProps) {
   if (!guide) notFound();
 
   const media = getGeneratedMedia("guide", guide.id);
+  const cruxDefinition = cruxDefinitionForGuide(guide.id);
 
   // Stamp stable, deduped anchor ids onto every section (H2) and subsection
   // (H3) so the contents list and the rendered headings stay in sync.
@@ -177,6 +180,7 @@ export default async function GuidePage({ params }: PageProps) {
       lede={leadSentences(guide.description)}
       meta={guide.readTime}
       headings={tocHeadings}
+      definition={cruxDefinition ? <CruxDefinitionBox {...cruxDefinition} /> : undefined}
       hero={
         media?.hero ? (
           <div className="relative aspect-[1672/941] overflow-hidden rounded-lg border border-divider bg-subtle">
