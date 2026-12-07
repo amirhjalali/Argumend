@@ -402,7 +402,7 @@ export const articleSummaries: ArticleSummary[] = [
   {
     slug: "finding-the-crux-of-debates",
     title: "Finding the Crux of an Argument: A Step-by-Step Method",
-    description: "The crux of an argument is the question that, once settled, would change someone's mind. How to find it in any debate, step by step, with real examples.",
+    description: "A crux is the question a fight turns on, and what would settle it. How to find the crux of an argument, step by step, with worked examples.",
     tags: [
       "crux",
       "argument analysis",

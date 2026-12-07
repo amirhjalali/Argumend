@@ -2295,7 +2295,7 @@ The research is clear, the methods are proven, and the tools are available. The 
     slug: "finding-the-crux-of-debates",
     title: "Finding the Crux of an Argument: A Step-by-Step Method",
     description:
-      "The crux of an argument is the question that, once settled, would change someone's mind. How to find it in any debate, step by step, with real examples.",
+      "A crux is the question a fight turns on, and what would settle it. How to find the crux of an argument, step by step, with worked examples.",
     author: "Argumend Team",
     publishedAt: "2026-03-02T09:00:00Z",
     readingTime: "9 min read",

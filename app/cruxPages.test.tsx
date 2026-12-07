@@ -62,7 +62,7 @@ describe("crux pages: search titles and descriptions", () => {
 
   it.each([
     [WHAT_IS, "What Is a Crux? Definition and Examples", /^A crux is the question a fight turns on, and what would settle it\./],
-    [FINDING, "Finding the Crux of an Argument: A Step-by-Step Method", /^The crux of an argument is the question/],
+    [FINDING, "Finding the Crux of an Argument: A Step-by-Step Method", /^A crux is the question a fight turns on, and what would settle it\./],
   ])("titles %s plainly and fits it in a search result", async (slug, title, description) => {
     const meta = await blogMetadata({ params: Promise.resolve({ slug }) });
     expect(meta.title).toBe(title);
@@ -104,7 +104,7 @@ describe("crux pages: one-line definition box", () => {
     expect(box.querySelector("dfn")?.textContent).toBe("The crux test");
     expect(box.textContent).not.toContain(EM_DASH);
 
-    // Above the fold: before the hero image and the first section heading.
+    // Document order: before the hero image and the first section heading.
     const hero = view.getAllByRole("img")[0];
     const firstH2 = view.getAllByRole("heading", { level: 2 })[0];
     expect(box.compareDocumentPosition(hero) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
