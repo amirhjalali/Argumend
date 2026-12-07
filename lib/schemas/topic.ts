@@ -38,6 +38,7 @@ export const EvidenceSchema = z.object({
   weight: EvidenceWeightSchema,
   source: z.string().optional(),
   sourceUrl: z.string().url().optional(),
+  additionalSources: z.array(z.object({ title: z.string(), url: z.string().url() })).optional(),
   reasoning: z.string().optional(), // Why these weights were assigned
 });
 

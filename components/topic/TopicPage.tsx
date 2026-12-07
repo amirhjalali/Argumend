@@ -37,6 +37,7 @@ import {
 import { CruxReflection } from "./CruxReflection";
 import { OpenCruxFromHash } from "./OpenCruxFromHash";
 import { TopicActions } from "./TopicActions";
+import { uncheckedSourceMapIds } from "@/lib/topicPage/uncheckedSources";
 import {
   cruxSheetHeading,
   HIDDEN_ASSUMPTION_NOTE,
@@ -222,6 +223,11 @@ export function TopicHeader({ page }: { page: TopicPageData }) {
           </>
         )}
       </p>
+      {page.kind === "legacy" && !page.reviewedOn && uncheckedSourceMapIds.has(page.id) && (
+        <p className="mt-1 text-sm text-muted dark:text-stone-400">
+          Sources on this map have not been re-checked.
+        </p>
+      )}
       {/* The site's page-title scale (components/ui PageHeader "page"); the
           display size would push the crux sheet off the first screen. */}
       <h1

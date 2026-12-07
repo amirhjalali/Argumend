@@ -237,17 +237,15 @@ export default async function TopicPage({ params, searchParams }: PageProps) {
   const seenCitationUrls = new Set<string>();
   const citations = topic.pillars
     .flatMap((p) => p.evidence ?? [])
-    .filter(
-      (e) =>
-        typeof e.sourceUrl === "string" &&
-        URL_RE.test(e.sourceUrl) &&
-        !seenCitationUrls.has(e.sourceUrl) &&
-        seenCitationUrls.add(e.sourceUrl),
-    )
-    .map((e) => ({
+    .flatMap((e) => [
+      ...(e.sourceUrl ? [{ title: e.source ?? e.title, url: e.sourceUrl }] : []),
+      ...(e.additionalSources ?? []),
+    ])
+    .filter(({ url }) => URL_RE.test(url) && !seenCitationUrls.has(url) && seenCitationUrls.add(url))
+    .map(({ title, url }) => ({
       "@type": "CreativeWork" as const,
-      name: e.source ?? e.title ?? "Source",
-      url: e.sourceUrl as string,
+      name: title,
+      url,
     }));
 
   return (

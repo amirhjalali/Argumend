@@ -93,7 +93,7 @@ export const immigrationBorderCrisisData = {
           id: "record-encounters-fy2023",
           title: "Border Patrol Apprehended 2.05 Million at the Southwest Border in Fiscal 2023",
           description:
-            "Border Patrol apprehended 2.05 million people between ports of entry at the southwest border in fiscal 2023, against about 238,000 in fiscal 2025. DHS describes fiscal 2023 as 'the highest fiscal year ever' for nationwide encounters. The peak month came that December, with 249,740 southwest border apprehensions.",
+            "Border Patrol apprehended 2.05 million people between ports of entry at the southwest border in fiscal 2023, against about 238,000 in fiscal 2025. DHS describes fiscal 2023 as 'the highest fiscal year ever' for nationwide encounters. The single highest month came later, in December 2023 (fiscal 2024), with 249,740 southwest border apprehensions.",
           side: "for" as const,
           weight: {
             sourceReliability: 8,
@@ -101,8 +101,18 @@ export const immigrationBorderCrisisData = {
             replicability: 10,
             directness: 6,
           },
-          source: "U.S. Border Patrol figures as reported by KSL (7 October 2025); DHS (16 October 2026)",
+          source: "U.S. Border Patrol figures as reported by KSL (7 October 2025)",
           sourceUrl: "https://www.ksl.com/article/51386604",
+          additionalSources: [
+            {
+              title: "US Border Patrol southwest apprehension totals for fiscal 2024",
+              url: "https://youthlaw.org/wp-content/uploads/flores-cbp-mte.pdf#page=98",
+            },
+            {
+              title: "DHS fiscal year border enforcement release (16 October 2026)",
+              url: "https://www.dhs.gov/news/2026/10/16/under-president-trump-and-secretary-mullin-dhs-announces-lowest-fiscal-year-border",
+            },
+          ],
           reasoning:
             "Official statistics that show the scale of the crisis the policy responded to. Encounters include asylum seekers who presented themselves to agents, not only people evading capture.",
         },

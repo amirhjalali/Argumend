@@ -130,20 +130,21 @@ describe("topics data integrity", () => {
   });
 
   it("uses valid, non-placeholder HTTP(S) URLs for every linked citation", () => {
-    const linkedEvidence = topics.flatMap((topic) =>
-      topic.pillars.flatMap((pillar) =>
-        (pillar.evidence ?? []).filter(
-          (item): item is typeof item & { sourceUrl: string } =>
-            typeof item.sourceUrl === "string",
-        ),
-      ),
+    const evidence = topics.flatMap((topic) =>
+      topic.pillars.flatMap((pillar) => pillar.evidence ?? []),
     );
 
-    for (const item of linkedEvidence) {
-      expect(
-        validateSourceUrl(item.sourceUrl),
-        `${item.id} has an invalid or placeholder citation URL: ${item.sourceUrl}`,
-      ).toMatchObject({ valid: true });
+    for (const item of evidence) {
+      const urls = [
+        ...(item.sourceUrl === undefined ? [] : [item.sourceUrl]),
+        ...(item.additionalSources ?? []).map(({ url }) => url),
+      ];
+      for (const url of urls) {
+        expect(
+          validateSourceUrl(url),
+          `${item.id} has an invalid or placeholder citation URL: ${url}`,
+        ).toMatchObject({ valid: true });
+      }
     }
   });
 

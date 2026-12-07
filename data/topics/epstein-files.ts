@@ -333,7 +333,7 @@ export const epsteinFilesData = {
           title:
             "Survivors' lawyers: at least 31 people abused as minors left unredacted; NPR also found victims' names and photos",
           description:
-            "Attorneys for a group of Epstein survivors reported that the DOJ failed to redact the identities of at least 31 people who were abused as children, while names of alleged perpetrators were redacted. NPR's own review of the January 2026 files 'found unredacted names and photos of Epstein victims.' The DOJ says its redactions were limited to protecting victims and that 'Notable individuals and politicians were not redacted.'",
+            "Attorneys for a group of Epstein survivors reported that the DOJ failed to redact the identities of at least 31 people who were abused as children, in the January 2026 release. Virginia Giuffre's brother said names of alleged perpetrators were redacted. NPR reported that the files 'have included unredacted names and photographs of Epstein victims.' The DOJ says its redactions were limited to protecting victims and that 'Notable individuals and politicians were not redacted.'",
           side: "for" as const,
           weight: {
             sourceReliability: 7,
@@ -341,9 +341,23 @@ export const epsteinFilesData = {
             replicability: 7,
             directness: 7,
           },
-          source: "CBS News live coverage of the release (2026); NPR (30 January 2026)",
+          source: "CBS News live coverage of the release (2026)",
           sourceUrl:
             "https://www.cbsnews.com/live-updates/epstein-files-released-doj-2026/",
+          additionalSources: [
+            {
+              title: "NPR coverage of the January 2026 release",
+              url: "https://www.npr.org/2026/01/30/nx-s1-5693904/epstein-files-doj-trump",
+            },
+            {
+              title: "Survivors' attorneys, 1 February 2026 letter to the court",
+              url: "https://clearinghouse-umich-production.s3.amazonaws.com/media/resource/gov.uscourts.nysd.539611.849.0_1.pdf#page=6",
+            },
+            {
+              title: "US Department of Justice statement on the January 2026 release",
+              url: "https://www.justice.gov/opa/pr/department-justice-publishes-35-million-responsive-pages-compliance-epstein-files",
+            },
+          ],
           reasoning:
             "If victims were exposed while others were shielded, the release inverted the law's priorities. The count comes from lawyers for survivors, who have a stake, and NPR's finding confirms exposed victims but not the claim about perpetrators' names, so independence is 6.",
         },

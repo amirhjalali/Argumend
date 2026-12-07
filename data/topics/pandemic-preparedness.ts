@@ -230,7 +230,7 @@ export const pandemicPreparednessData = {
           title:
             "Strategic National Stockpile Depleted and Not Replenished Despite Warnings",
           description:
-            "The Strategic National Stockpile (SNS), funded since 1999, distributed 85 million N95 respirators in the 2009 H1N1 pandemic, and the Washington Post reported in March 2020 that 'the stockpile's reserves were not significantly restored after the 2009 pandemic.' HHS then said it held 'about 12 million N95 respirators and 30 million surgical masks,' about 1% of the estimated 3.5 billion masks a severe pandemic would need. A 2023 HHS Inspector General audit (A-04-20-02028) found the Stockpile 'could not meet demand and was not equipped to handle the COVID-19 pandemic,' and that its annual budget authority had not kept pace with its expanding responsibilities. The gap built up across the Obama and Trump administrations, suggesting stockpile upkeep lacks a political constituency between crises.",
+            "The Strategic National Stockpile (SNS), funded since 1999, distributed 85 million N95 respirators in the 2009 H1N1 pandemic, and the Washington Post reported in March 2020 that 'the stockpile's reserves were not significantly restored after the 2009 pandemic, in the view of industry and public health experts.' HHS reported inventories of about 12 million N95 respirators and 30 million surgical masks. Together they amounted to about 1% of the estimated 3.5 billion masks needed in a severe pandemic. A 2023 HHS Inspector General audit (A-04-20-02028) found the Stockpile 'could not meet demand and was not equipped to handle the COVID-19 pandemic,' and that its annual budget authority had not kept pace with its expanding responsibilities.",
           side: "against" as const,
           weight: {
             sourceReliability: 9,
@@ -239,9 +239,15 @@ export const pandemicPreparednessData = {
             directness: 8,
           },
           source:
-            "Washington Post, via The Press Democrat (11 Mar 2020); HHS Office of Inspector General, 'The Strategic National Stockpile Was Not Positioned To Respond Effectively to the COVID-19 Pandemic' (A-04-20-02028, Oct 2023)",
+            "The Washington Post (10 March 2020)",
           sourceUrl:
-            "https://www.pressdemocrat.com/news/10813143-181/face-masks-in-the-national",
+            "https://www.washingtonpost.com/investigations/face-masks-in-national-stockpile-have-not-been-substantially-replenished-since-2009/2020/03/10/57e57316-60c9-11ea-8baf-519cedb6ccd9_story.html",
+          additionalSources: [
+            {
+              title: "HHS Office of Inspector General, Strategic National Stockpile audit (October 2023)",
+              url: "https://oig.hhs.gov/reports/all/2023/the-strategic-national-stockpile-was-not-positioned-to-respond-effectively-to-the-covid-19-pandemic/",
+            },
+          ],
           reasoning:
             "The HHS OIG is the official internal watchdog, and the stockpile depletion is documented across multiple government reports. The bipartisan nature of the failure (two administrations) strongly supports the skeptical argument that preparedness investment degrades between crises regardless of which party is in power. However, proponents argue this demonstrates the need for institutional reforms (automatic replenishment mandates, independent oversight) rather than against investment itself.",
         },

@@ -425,7 +425,7 @@ export const selfDrivingCarSafetyData = {
         },
         {
           id: "geofence-remote-ops",
-          title: "Driverless Fleets Still Lean on Remote Human Agents for Hard Situations",
+          title: "Waymo's Driverless Fleet Still Calls on Remote Human Agents for Hard Situations",
           description:
             "Waymo's documentation says its vehicles request input from remote human 'fleet response' agents in complex situations; the agents provide information while the Waymo Driver 'is in control of the vehicle at all times.' The reliance on remote assistance was aired at the US Senate Commerce Committee's 4 February 2026 hearing on self-driving cars, where Waymo's chief safety officer testified.",
           side: "against" as const,
@@ -436,8 +436,14 @@ export const selfDrivingCarSafetyData = {
             directness: 5,
           },
           source:
-            "Waymo, 'How fleet response supports the Waymo Driver' (May 2024); US Senate Commerce Committee hearing 'Hit the Road, Mac: The Future of Self-Driving Cars' (4 February 2026)",
+            "Waymo, 'Fleet response: Lending a helpful hand to Waymo's autonomously driven vehicles' (21 May 2024)",
           sourceUrl: "https://waymo.com/blog/2024/05/fleet-response/",
+          additionalSources: [
+            {
+              title: "US Senate Commerce Committee, Hit the Road, Mac: The Future of Self-Driving Cars (4 February 2026)",
+              url: "https://www.commerce.senate.gov/meetings/hit-the-road-mac-the-future-of-self-driving-cars/",
+            },
+          ],
           reasoning:
             "Shows a human backstop behind 'driverless' service, which matters for how far and how fast fleets can scale. It does not show the cars are unsafe: agents advise rather than steer, and the dependence may shrink as the software improves.",
         },

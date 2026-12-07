@@ -103,7 +103,7 @@ export const factoryFarmingBanData = {
           id: "welfare-improvement-trends",
           title: "Confinement Can Be Regulated Without a Ban",
           description:
-            "The EU banned conventional battery cages from January 2012, and since a 2013 directive sow crates may not be used after the fourth week of pregnancy. California's Proposition 12, approved by 62.7% of voters in 2018, sets square-foot minimums for veal calves, breeding pigs and egg-laying hens, requires hens to be cage-free after December 31, 2021, and bans in-state sales of products that do not meet them; the US Supreme Court upheld it in National Pork Producers Council v. Ross. Reform advocates read such laws as evidence that the worst confinement practices can be legislated away without banning intensive farming.",
+            "The EU banned conventional battery cages from January 2012, and since 1 January 2013, under a 2008 directive, sows must be housed in groups from four weeks after service until a week before farrowing. California's Proposition 12, approved by 62.7% of voters in 2018, sets square-foot minimums for veal calves, breeding pigs and egg-laying hens, requires hens to be cage-free after December 31, 2021, and bans in-state sales of products that do not meet them; the US Supreme Court upheld it in National Pork Producers Council v. Ross. Reform advocates read such laws as evidence that the worst confinement practices can be legislated away without banning intensive farming.",
           side: "against" as const,
           weight: {
             sourceReliability: 6,
@@ -112,10 +112,20 @@ export const factoryFarmingBanData = {
             directness: 6,
           },
           source:
-            "Ballotpedia, 'California Proposition 12, Farm Animal Confinement Initiative (2018)'; EU rules as summarized in Wikipedia's 'Battery cage' and 'Gestation crate' articles (Council Directives 1999/74/EC and 2008/120/EC)",
+            "Ballotpedia, 'California Proposition 12, Farm Animal Confinement Initiative (2018)'",
           sourceUrl: "https://ballotpedia.org/California_Proposition_12,_Farm_Animal_Confinement_Initiative_(2018)",
+          additionalSources: [
+            {
+              title: "EU Council Directive 2008/120/EC",
+              url: "https://eur-lex.europa.eu/eli/dir/2008/120/oj/eng",
+            },
+            {
+              title: "EU Council Directive 1999/74/EC",
+              url: "https://eur-lex.europa.eu/eli/dir/1999/74/oj/eng",
+            },
+          ],
           reasoning:
-            "Real legislative progress, but partial: cage-free still permits crowding, Prop 12 covers three species in one state and faces a July 2025 federal lawsuit, and the EU rules leave sow crates legal for the first weeks of pregnancy. The sources are summaries rather than a single primary dataset, so weighted modestly.",
+            "Real legislative progress, but partial: cage-free still permits crowding, Prop 12 covers three species in one state and faces a July 2025 federal lawsuit, and the EU rules leave sow crates legal for the first weeks of pregnancy. The cited rules document changes in legal requirements. They do not measure compliance or animal welfare outcomes.",
         },
         {
           id: "food-price-impact",

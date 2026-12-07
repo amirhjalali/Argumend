@@ -214,7 +214,7 @@ export const universalHealthcareData = {
         },
         {
           id: "irs-letters-mortality",
-          title: "IRS Experiment 2021: Letters to 3.9 Million Uninsured Raised Coverage and Cut Middle-Aged Deaths",
+          title: "IRS Experiment 2017: Letters to 3.9 Million Uninsured Raised Coverage and Cut Middle-Aged Deaths",
           description:
             "In a randomized pilot, the IRS sent informational letters to 3.9 million taxpayers who had paid the penalty for lacking health insurance. 'The intervention led to increased coverage in the two years following treatment,' and 'this additional coverage reduced mortality among middle-aged adults over the same time period.'",
           side: "for" as const,

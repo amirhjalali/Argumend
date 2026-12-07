@@ -125,7 +125,7 @@ export const cryptocurrencyValueData = {
           id: "fixed-supply-protocol",
           title: "Bitcoin's 21 million cap is enforced by every full node, not by any issuer",
           description:
-            "Bitcoin's issuance follows a fixed schedule: the reward for each block halves every 210,000 blocks, roughly every four years, approaching a maximum of 21 million coins around 2140. No central party can issue more. Any node can audit total supply, and changing the cap would need near-universal agreement among independent miners, node operators and exchanges.",
+            "The Bitcoin whitepaper describes issuance without a central authority and refers to 'a predetermined number of coins.' Bitcoin Core sets the block subsidy to halve every 210,000 blocks, roughly every four years at a target of 10 minutes per block. That schedule limits issuance to just under 21 million coins, with the subsidy expected to reach zero around 2140. Full nodes enforce the subsidy rules.",
           side: "for" as const,
           weight: {
             sourceReliability: 9,
@@ -133,8 +133,22 @@ export const cryptocurrencyValueData = {
             replicability: 10,
             directness: 7,
           },
-          source: "Nakamoto, 'Bitcoin: A Peer-to-Peer Electronic Cash System' (2008); Bitcoin Core source code",
+          source: "Nakamoto, 'Bitcoin: A Peer-to-Peer Electronic Cash System' (2008)",
           sourceUrl: "https://bitcoin.org/bitcoin.pdf",
+          additionalSources: [
+            {
+              title: "Bitcoin Core v28.0: halving interval and block timing",
+              url: "https://github.com/bitcoin/bitcoin/blob/v28.0/src/kernel/chainparams.cpp",
+            },
+            {
+              title: "Bitcoin Core v28.0: block subsidy calculation",
+              url: "https://github.com/bitcoin/bitcoin/blob/v28.0/src/validation.cpp",
+            },
+            {
+              title: "Bitcoin Core v28.0: maximum money constant",
+              url: "https://github.com/bitcoin/bitcoin/blob/v28.0/src/consensus/amount.h",
+            },
+          ],
           reasoning:
             "Anyone running a node can check the schedule, so reliability and replicability are as high as evidence gets. Directness is 7 because verifiable scarcity of one chain is necessary for a store of value but does not by itself make anyone want to hold it.",
         },
