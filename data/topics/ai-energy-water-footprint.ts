@@ -114,9 +114,9 @@ export const aiEnergyWaterFootprintData = {
         },
         {
           id: "doe-lbnl-projection",
-          title: "Berkeley Lab: US Data Centres Used 4.4% of US Power in 2023, Could Hit 6.7–12% by 2028",
+          title: "Berkeley Lab: US Data Centres Used 4.4% of US Electricity in 2023 and Could Use 6.7% to 12% in 2028",
           description:
-            "The DOE-funded 2024 Berkeley Lab report finds US data centres used 176 TWh in 2023, 4.4% of national electricity, and projects 325 to 580 TWh by 2028, 6.7% to 12% of the total, with servers for AI the main driver of the increase.",
+            "The DOE-funded 2024 Berkeley Lab report finds US data centres used 176 TWh in 2023, 4.4% of national electricity, and projects 325 to 580 TWh in 2028, or 6.7% to 12% of forecast US electricity use. The growth of accelerated servers for AI is a major driver in the scenarios.",
           side: "for" as const,
           weight: {
             sourceReliability: 10,
@@ -125,9 +125,9 @@ export const aiEnergyWaterFootprintData = {
             directness: 8,
           },
           source:
-            "Shehabi et al., '2024 United States Data Center Energy Usage Report', Lawrence Berkeley National Laboratory (LBNL-2001637, December 2024); summarized by the US Department of Energy",
+            "Shehabi et al., '2024 United States Data Center Energy Usage Report', Lawrence Berkeley National Laboratory (LBNL-2001637, December 2024)",
           sourceUrl:
-            "https://www.energy.gov/articles/doe-releases-new-report-evaluating-increase-electricity-demand-data-centers",
+            "https://eta-publications.lbl.gov/sites/default/files/2024-12/lbnl-2024-united-states-data-center-energy-usage-report.pdf#page=7",
           reasoning:
             "The primary US government-funded estimate, with a transparent method. The 2028 range is wide because the uncertainty is real; even the low end means a near-doubling in five years.",
         },

@@ -412,7 +412,7 @@ export const aiRegulationData = {
           id: "eo-14365-state-law-challenges",
           title: "Executive order, December 2025: a Justice Department task force to challenge state AI laws",
           description:
-            "President Trump's order of 11 December 2025, 'Ensuring a National Policy Framework for Artificial Intelligence', created an AI Litigation Task Force whose 'sole responsibility shall be to challenge State AI laws inconsistent with the policy' of the order. It directed Commerce to publish, within 90 days, an evaluation identifying 'onerous' state AI laws, and made states with such laws 'ineligible for non-deployment funds' under the BEAD broadband program 'to the maximum extent allowed by Federal law.'",
+            "President Trump's order of 11 December 2025, 'Ensuring a National Policy Framework for Artificial Intelligence', directed the attorney general to establish a task force within 30 days to challenge state AI laws inconsistent with the order's policy. It directed Commerce to publish, within 90 days, an evaluation identifying onerous state AI laws and to issue a notice within the same period making states with those laws ineligible for remaining non-deployment funds under the BEAD broadband program to the extent federal law allows.",
           side: "against" as const,
           weight: {
             sourceReliability: 9,
@@ -424,7 +424,7 @@ export const aiRegulationData = {
           sourceUrl:
             "https://www.whitehouse.gov/presidential-actions/2025/12/eliminating-state-law-obstruction-of-national-artificial-intelligence-policy/",
           reasoning:
-            "The federal government's own case that state rules are a burden worth fighting. An executive order cannot strike down a state statute by itself; the task force must win in court.",
+            "The order sets out the federal administration's case against certain state AI laws and directs the Justice Department to challenge them in court.",
         },
         {
           id: "frontier-act-2026",
