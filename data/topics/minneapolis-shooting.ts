@@ -4,34 +4,38 @@ export const minneapolisShootingData = {
   question:
     "Did federal agents use excessive force in the fatal Minneapolis shooting?",
   meta_claim:
-    "Whether federal agents used excessive force in the fatal shooting of Alex Pretti in Minneapolis on January 24, 2026 is disputed: independent video and eyewitness accounts conflict sharply with the federal self-defense account. As of November 2026 no one has been charged, the federal civil rights investigation has made no finding public, and Minnesota is suing for evidence it says federal agencies are withholding.",
+    "Whether federal agents used excessive force in the fatal shooting of Alex Pretti in Minneapolis on January 24, 2026 is disputed: independent video and eyewitness accounts conflict sharply with the federal self-defense account. On December 15, 2026 Hennepin County charged one of the two agents who fired with second-degree murder. The charge has not been tested in court, the federal civil rights investigation has made no finding public, and Minnesota is suing for evidence it says federal agencies are withholding.",
   status: "contested" as const,
   category: "philosophy" as const,
-  // As of 3 November 2026: CBP's notice to Congress (27 January) described
+  // As of 22 December 2026: CBP's notice to Congress (27 January) described
   // the shooting from a preliminary body-camera review; the Justice
   // Department opened a civil rights investigation on 30 January; the
   // medical examiner ruled the death a homicide on 2 February; Minnesota,
   // Hennepin County and the BCA sued for the evidence on 24 March; federal
   // prosecutors handed over body-camera video and statements in July, then
   // paused sharing on 10 September with the officers' guns and one shooter's
-  // recorded statement still withheld. No charging decision in Pretti's or
-  // Renée Good's death; Hennepin County charged an ICE agent in the
-  // nonfatal 14 January shooting of Julio Sosa-Celis on 18 May.
-  last_updated: "2026-11-03",
+  // recorded statement still withheld. Hennepin County charged an ICE agent
+  // in the nonfatal 14 January shooting of Julio Sosa-Celis on 18 May, and on
+  // 15 December charged Border Patrol agent Jesus Ochoa with two counts of
+  // second-degree murder in Pretti's death (27-CR-26-32816). The second agent
+  // who fired has not been charged, and no one has in Renée Good's death.
+  // Say "charged" and "alleges"; nothing here has been tried. For the
+  // charge, link the county's news page and not the filing itself.
+  last_updated: "2026-12-22",
   // One line under "This turns on two questions": the stakes, without
   // restating the questions printed right below it.
   simple_case: [
-    "The answers decide whether the agents who fired should face charges, and whether federal immigration officers need the training and accountability rules that bind local police.",
+    "The answers bear on the murder charge against one of the two agents who fired, and on whether federal immigration officers need the training and accountability rules that bind local police.",
   ],
   // ── The opening: the fact under the title ──
   keystone_fact: {
     statement:
-      "Federal immigration agents shot Alex Pretti, a 37-year-old intensive-care nurse at the Minneapolis VA, on a Minneapolis street on 24 January 2026, and the Hennepin County medical examiner classed his death a homicide caused by multiple gunshot wounds. Nine months later no one has been charged, and the Hennepin County Attorney says the federal government is obstructing her office's investigation and wrongly withholding evidence. The fight is over what the agents' body cameras and the bystander videos show.",
+      "Federal immigration agents shot Alex Pretti, a 37-year-old intensive-care nurse at the Minneapolis VA, on a Minneapolis street on 24 January 2026, and the Hennepin County medical examiner classed his death a homicide caused by multiple gunshot wounds. On 15 December the county charged one of the two agents who fired with second-degree murder. He has not been tried, and the Department of Homeland Security calls the charge 'politically motivated retaliation.' The fight is over what the agents' body cameras and the bystander videos show.",
     confidence: 95,
     source:
-      "Hennepin County Medical Examiner, public data form for ME no. 2026-00537 (released 2 February 2026); ABC News, 'Alex Pretti's parents seek answers from federal government 9 months after son's killing' (27 October 2026)",
+      "Hennepin County Attorney's Office, charge announcement (15 December 2026); Hennepin County Medical Examiner, public data form for ME no. 2026-00537 (released 2 February 2026)",
     sourceUrl:
-      "https://abcnews.com/Politics/alex-prettis-parents-seek-answers-federal-government-9/story?id=137601904",
+      "https://www.hennepinattorney.org/news/news/2026/December/ochoa-charges",
   },
   pillars: [
     {
@@ -43,18 +47,18 @@ export const minneapolisShootingData = {
         "https://images.unsplash.com/photo-1589578527966-fdac0f44566c?auto=format&fit=crop&w=800&q=60",
       icon_name: "FileText" as const,
       skeptic_premise:
-        'DHS stated that Pretti "approached Border Patrol officers with a handgun" and resisted arrest, and officials framed the shooting as self-defense. DHS Secretary Noem said Pretti arrived "to inflict maximum damage on individuals and to kill law enforcement," and administration figures (including homeland security adviser Stephen Miller) branded him a "domestic terrorist", a characterization Noem later declined to retract. CBP\'s notice to Congress on January 27, based on a preliminary review of the agents\' body-camera footage, said a Border Patrol agent yelled "He\'s got a gun!" during a struggle, about five seconds before the first shot. Pretti was carrying a gun, and no investigating authority has found the force unlawful: the Justice Department opened a civil rights investigation on January 30 and says it is ongoing, and CBP Commissioner Rodney Scott told senators on February 12, "until all that evidence is evaluated, I can\'t jump to a conclusion."',
+        'DHS stated that Pretti "approached Border Patrol officers with a handgun" and resisted arrest, and officials framed the shooting as self-defense. DHS Secretary Noem said Pretti arrived "to inflict maximum damage on individuals and to kill law enforcement," and administration figures (including homeland security adviser Stephen Miller) branded him a "domestic terrorist", a characterization Noem later declined to retract. CBP\'s notice to Congress on January 27, based on a preliminary review of the agents\' body-camera footage, said a Border Patrol agent yelled "He\'s got a gun!" during a struggle, about five seconds before the first shot. Pretti was carrying a gun. Hennepin County charged one of the two agents who fired with murder on December 15, but a charge is an accusation, and no court has found the force unlawful. That agent, Jesus Ochoa, told investigators he heard "He\'s got a gun!", saw Pretti "make a reaching motion in the direction of his waistband," and did not see another officer take the gun away. DHS calls the charge "politically motivated retaliation," and the Justice Department, whose own investigation has charged no one, says the case "will likely end up in federal court where it belongs."',
       proponent_rebuttal:
-        "Multiple independent video recordings and eyewitness accounts, reviewed by NPR, Reuters, BBC, the NYT, CNN and The Guardian, contradict the administration's first description, with reviewers reporting Pretti held a phone rather than a gun; the videos show an officer removing his gun while he was on the ground, before about 10 shots were fired. Even CBP's own notice to Congress makes no claim that he reached for it. Pretti was a Minneapolis VA ICU nurse; Minneapolis Police Chief Brian O'Hara said he held a valid Minnesota permit to carry. Federal agents kept state investigators from the scene; Minnesota sued for the evidence in March, received body-camera video and statements in July, and says sharing stopped in September with the officers' guns and one shooter's recorded statement still withheld. Nine months on, no one has been charged, and Trump removed Noem as DHS secretary in March.",
+        "Multiple independent video recordings and eyewitness accounts, reviewed by NPR, Reuters, BBC, the NYT, CNN and The Guardian, contradict the administration's first description, with reviewers reporting Pretti held a phone rather than a gun; the videos show an officer removing his gun while he was on the ground, before about 10 shots were fired. Even CBP's own notice to Congress makes no claim that he reached for it. Pretti was a Minneapolis VA ICU nurse; Minneapolis Police Chief Brian O'Hara said he held a valid Minnesota permit to carry. Federal agents kept state investigators from the scene; Minnesota sued for the evidence in March, received body-camera video and statements in July, and says sharing stopped in September with the officers' guns and one shooter's recorded statement still withheld. County prosecutors synchronized that video with bystander recordings and on December 15 charged one agent with second-degree murder. Their complaint alleges that another officer had already taken Pretti's gun before the first shot, that Pretti was on his knees holding a phone and his glasses, and that the agent charged fired eight of the ten shots. Trump removed Noem as DHS secretary in March.",
       crux: {
         id: "body-cam-review",
         title: "The Body Camera Analysis",
         question:
           "Does the full sequence of events back the federal self-defense account, or the bystander video and witnesses?",
         description:
-          "The agents' body-worn camera footage would show the sequence of events and whether force was justified. CBP described it to Congress on January 27, 2026 from a preliminary review, and its commissioner promised on February 12 to release it; as of August 2026 it had not been made public. Federal prosecutors gave Hennepin County body-camera video and statements in July 2026, so a state prosecutor now holds part of the record, but the officers' guns, a gun taken from Pretti, the officers' phones, projectiles and casings and one shooter's recorded statement are still withheld, and no charging decision has been announced.",
+          "Body-worn camera footage would show much of the sequence of events and whether force was justified. CBP described it to Congress on January 27, 2026 from a preliminary review, and its commissioner promised on February 12 to release it; on December 22 CBP's public list of released footage did not include it. Federal prosecutors gave Hennepin County body-camera video and statements in July 2026. On December 15 the county charged Border Patrol agent Jesus Ochoa with two counts of second-degree murder, one alleging intent. Its complaint says every officer involved wore a body camera except Ochoa, and that he fired eight of the ten shots. As of December 22 he had not been tried, and the second agent who fired had not been charged. In October the state said it still lacked the officers' guns, a gun taken from Pretti, the officers' phones, projectiles and casings and one shooter's recorded statement.",
         methodology:
-          "Release and analyze complete unedited body camera footage from all agents present. Cross-reference with civilian video timestamps, witness statements, the firearms and ballistic evidence, and the agents' statements from the time.",
+          "Release and analyze complete unedited body camera footage from every agent who wore one. Cross-reference with civilian video timestamps, witness statements, the firearms and ballistic evidence, and the agents' statements from the time.",
         equation:
           "P(\\text{excessive force}) = f(\\text{threat level}, \\text{response proportionality}, \\text{de-escalation attempts})",
         verification_status: "theoretical" as const,
@@ -66,11 +70,11 @@ export const minneapolisShootingData = {
           "$0 (the footage exists; Hennepin County received some body-camera video in July 2026, but the public has none and the firearms and one officer's statement are still withheld)",
         falsification: {
           supporter_flip:
-            "If complete, unedited body-camera footage from every agent present, cross-checked against bystander video timestamps and witness statements, showed Pretti holding a gun and approaching officers as DHS first described, or reaching for his weapon before the shots, the case that the shooting was excessive force would largely fall away.",
+            "If complete, unedited body-camera footage from every agent who wore a camera, cross-checked against bystander video timestamps and witness statements, showed Pretti holding a gun and approaching officers as DHS first described, or reaching for his weapon before the shots, the case that the shooting was excessive force would largely fall away.",
           skeptic_flip:
             "If the full set of recordings, including those reviewed by NPR, Reuters, BBC, the NYT, CNN and The Guardian, confirmed a sequence unlike the official one, with Pretti holding a phone rather than a gun, disarmed before the agents fired, and carrying a valid permit, the self-defense account would be hard to hold.",
           common_ground:
-            "Both sides agree federal agents shot and killed Alex Pretti on January 24, 2026, that two officers fired, that he was carrying a gun, that the agents' body-camera footage exists and bears directly on what happened, and that no one has been charged.",
+            "Both sides agree federal agents shot and killed Alex Pretti on January 24, 2026, that two officers fired, that he was carrying a gun, that body-camera footage exists and bears directly on what happened, and that one of the two has been charged with murder but not tried.",
           live_disagreement:
             "Whether Pretti posed the threat DHS describes, or held a phone and had been disarmed as independent video reviewers report, which complete body-camera footage, cross-checked against bystander video and the ballistic evidence, would show.",
         },
@@ -192,9 +196,9 @@ export const minneapolisShootingData = {
         },
         {
           id: "doj-probe-ongoing",
-          title: "Justice Department: Civil Rights Investigation Open, No Finding Yet (January to October 2026)",
+          title: "Justice Department: Civil Rights Investigation Open, No Finding Yet (January to December 2026)",
           description:
-            "On 30 January 2026 Deputy Attorney General Todd Blanche announced a federal civil rights investigation, saying 'We're looking at everything that would shed light on what happened that day', and that the Civil Rights Division does not investigate every law enforcement shooting; the FBI leads it. Nine months later no one has been charged, and a Justice Department spokesperson said: 'The timing is consistent with how these types of investigations proceed.' In court the department has argued that Minnesota is not blocked from bringing charges, pointing to Hennepin County's May case against an ICE agent in a separate shooting.",
+            "On 30 January 2026 Deputy Attorney General Todd Blanche announced a federal civil rights investigation, saying 'We're looking at everything that would shed light on what happened that day', and that the Civil Rights Division does not investigate every law enforcement shooting; the FBI leads it. In October a Justice Department spokesperson said: 'The timing is consistent with how these types of investigations proceed.' The department has charged no one. After Hennepin County charged one of the agents on 15 December, it said it 'is continuing to investigate' and that the state case 'will likely end up in federal court where it belongs.' In court the department has argued that Minnesota is not blocked from bringing charges, pointing to Hennepin County's May case against an ICE agent in a separate shooting.",
           side: "against" as const,
           weight: {
             sourceReliability: 5,
@@ -203,11 +207,21 @@ export const minneapolisShootingData = {
             directness: 3,
           },
           source:
-            "AP via Spectrum News, 'Justice Department opens federal civil rights probe into fatal shooting of Alex Pretti' (30 January 2026); ABC News (27 October 2026); CBS Minnesota (22 October 2026) on the department's court filing",
+            "AP via Spectrum News, 'Justice Department opens federal civil rights probe into fatal shooting of Alex Pretti' (30 January 2026); ABC News (27 October 2026); CBS Minnesota (22 October 2026) on the department's court filing; CBS News (15 December 2026)",
           sourceUrl:
             "https://spectrumlocalnews.com/us/snplus/public-safety/2026/01/30/alex-pretti-shooting-investigation",
+          additionalSources: [
+            {
+              title: "CBS News, 'Border Patrol agent charged in shooting death of protester Alex Pretti in Minneapolis' (15 December 2026)",
+              url: "https://www.cbsnews.com/news/border-patrol-agent-charged-alex-pretti-shooting-death-minneapolis/",
+            },
+            {
+              title: "ABC News, 'Alex Pretti's parents seek answers from federal government 9 months after son's killing' (27 October 2026)",
+              url: "https://abcnews.com/Politics/alex-prettis-parents-seek-answers-federal-government-9/story?id=137601904",
+            },
+          ],
           reasoning:
-            "Skeptics' point is procedural: the shooting is under a federal civil rights investigation, no investigator has yet found the force unlawful, and a verdict from bystander video alone runs ahead of the record. Directness is low because an open investigation with no finding is not evidence that the force was justified, and the department investigating is part of the same administration whose officers fired.",
+            "Skeptics' point is procedural: the shooting is under a federal civil rights investigation, no court has found the force unlawful, and a verdict from bystander video alone runs ahead of the record. Directness is low because an open investigation with no finding is not evidence that the force was justified, and the department investigating is part of the same administration whose officers fired.",
         },
       ],
     },
@@ -215,7 +229,7 @@ export const minneapolisShootingData = {
       id: "pattern-of-force",
       title: "Pattern of Federal Force",
       short_summary:
-        "This is the second U.S. citizen killed by federal agents in Minnesota in January 2026; an ICE agent has since been charged in a third, nonfatal shooting.",
+        "This is the second U.S. citizen killed by federal agents in Minnesota in January 2026. Hennepin County has since charged a Border Patrol agent in this shooting and an ICE agent in a third, nonfatal one.",
       image_url:
         "https://images.unsplash.com/photo-1589994965851-a8f479c573a9?auto=format&fit=crop&w=800&q=60",
       icon_name: "AlertTriangle" as const,
@@ -246,7 +260,7 @@ export const minneapolisShootingData = {
           skeptic_flip:
             "If an independent comparison found CBP and ICE force training and de-escalation rules short of local police standards, two U.S. citizens killed by federal agents within about three weeks, Renée Good on January 7 and Alex Pretti on January 24, 2026, would point to training, rules or supervision.",
           common_ground:
-            "Both sides agree two U.S. citizens were killed by federal agents in Minnesota in January 2026, during an enforcement surge amid large protests, and that no one has been charged in either death.",
+            "Both sides agree two U.S. citizens were killed by federal agents in Minnesota in January 2026, during an enforcement surge amid large protests, and that one agent has been charged in Pretti's death and no one in Good's.",
           live_disagreement:
             "Whether two deaths in three weeks, and a third shooting now charged as assault, reflect gaps in federal training, rules of engagement or supervision, or the predictable result of more confrontations in volatile crowds, each turning on its own contested facts.",
         },
@@ -330,6 +344,30 @@ export const minneapolisShootingData = {
     },
   ],
   references: [
+    {
+      title: "Hennepin County Attorney's Office charges Border Patrol agent Jesus Ochoa with second-degree intentional murder for fatal shooting of Alex Pretti (15 December 2026)",
+      url: "https://www.hennepinattorney.org/news/news/2026/December/ochoa-charges",
+    },
+    {
+      title: "Border Patrol agent charged with murder in killing of Alex Pretti in Minneapolis - MPR News (15 December 2026)",
+      url: "https://www.mprnews.org/story/2026/12/15/border-patrol-agent-charged-with-murder-in-alex-pretti-killing-during-minnesota-ice-surge",
+    },
+    {
+      title: "DHS calls murder charge against Border Patrol agent 'politically motivated retaliation' - KTTC (15 December 2026)",
+      url: "https://www.kttc.com/2026/12/16/dhs-calls-murder-charge-against-border-patrol-agent-politically-motivated-retaliation-bovino-calls-agent-hero/",
+    },
+    {
+      title: "Border Patrol agent charged with murder in killing of Alex Pretti - NPR (16 December 2026)",
+      url: "https://www.npr.org/2026/12/16/nx-s1-6080240/border-patrol-agent-charged-with-murder-in-killing-of-alex-pretti",
+    },
+    {
+      title: "Minnesota waits to see if the immigration officer charged in Alex Pretti's death turns himself in - AP via CBS Minnesota (16 December 2026)",
+      url: "https://www.cbsnews.com/minnesota/news/minnesota-waits-for-immigration-officer-charged-in-alex-prettis-death-turns-himself-in/",
+    },
+    {
+      title: "CBP, Body-Worn Camera Video Releases (checked 22 December 2026)",
+      url: "https://www.cbp.gov/newsroom/accountability-and-transparency/body-worn-camera-video-releases",
+    },
     {
       title: "Hennepin County Medical Examiner, public data form for Alex Pretti, ME no. 2026-00537 (2 February 2026), via Global News",
       url: "https://globalnews.ca/wp-content/uploads/2026/02/Alex-Pretti-Medical-Examiner-Report.pdf",
